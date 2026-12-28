@@ -3898,10 +3898,13 @@ def page_not_found(error):
 # CLOTHYFIT BUSINESS OPERATIONS (returns, coupons, analytics, backup, support)
 # =========================================================
 
-FEATURE_DATA_DIR = BASE_DIR / "data"
-BACKUP_DIR = BASE_DIR / "backups"
-FEATURE_DATA_DIR.mkdir(exist_ok=True)
-BACKUP_DIR.mkdir(exist_ok=True)
+
+FEATURE_DATA_DIR = Path("/tmp/data") if os.environ.get("VERCEL") else BASE_DIR / "data"
+BACKUP_DIR = Path("/tmp/backups") if os.environ.get("VERCEL") else BASE_DIR / "backups"
+
+FEATURE_DATA_DIR.mkdir(parents=True, exist_ok=True)
+BACKUP_DIR.mkdir(parents=True, exist_ok=True)
+
 
 
 def feature_list(name):

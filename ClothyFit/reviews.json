@@ -1,0 +1,21 @@
+{
+    "reviews": [
+        {
+            "id": "0801976366d244c99d71b5be9721bd51",
+            "customer_name": "aftab shaikh",
+            "rating": 5,
+            "review_text": "Roomy thigh with a wide, straight-falling leg that holds a structured silhouette without ballooning awkwardly.",
+            "active": true
+        },
+        {
+            "id": "0a21f21c5ff84420aa52d0445518a2ad",
+            "product_id": 5,
+            "product_name": "Men Casual Hoodie",
+            "customer_name": "Aman",
+            "rating": 5,
+            "review_text": "good cloths",
+            "active": false,
+            "submitted_at": "2026-12-24T12:21:51"
+        }
+    ]
+}

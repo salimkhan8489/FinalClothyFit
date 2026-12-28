@@ -1,0 +1,44 @@
+{
+  "banner": "homepage-banner-71edfdbcb5d74e4fb876a16028b34193.png",
+  "brand_banner": "brand-banner-f7aad4d23efd4cfda81913093bf21580.jpg",
+  "categories": [
+    "Premium T-Shirts",
+    "Bonkers Corner",
+    "Baggy Slim Fit Pants",
+    "Henley T-Shirts",
+    "hoodie"
+  ],
+  "hero_slides": [
+    {
+      "id": "legacy",
+      "image": "homepage-banner-71edfdbcb5d74e4fb876a16028b34193.png",
+      "heading": "WEAR YOUR OWN STYLE.",
+      "description": "Discover premium essentials and modern streetwear designed for everyday confidence and comfort.",
+      "button_text": "SHOP COLLECTION",
+      "product_id": ""
+    },
+    {
+      "id": "9e60be1b871a4ba08e6954dbe7d6e418",
+      "image": "hero-slide-4abbf3b244334535be6e3597433920a6.png",
+      "heading": "",
+      "description": "",
+      "button_text": "SHOP NOW",
+      "product_id": ""
+    },
+    {
+      "id": "bb2ae00ddad84691a02c06d1d174e570",
+      "image": "hero-slide-6e61a309d94e4956982bd8bd42d1ea50.jpg",
+      "heading": "",
+      "description": "",
+      "button_text": "SHOP NOW",
+      "product_id": "5"
+    }
+  ],
+  "category_images": {
+    "Premium T-Shirts": "product-c0c3c16e7c504a6485691a733191172e.png",
+    "Bonkers Corner": "product-057e27023af44dbaabbb0ecd3128395f.jpg",
+    "Baggy Slim Fit Pants": "product-2a76f57ada4e4c0faa2e7fd7bba351c4.jpg",
+    "Henley T-Shirts": "product-3598681f058f4ea3a583e34292347b52.jpg",
+    "hoodie": "product-a5ce5bb011204fd0a45327b6cf068bd7.jpg"
+  }
+}

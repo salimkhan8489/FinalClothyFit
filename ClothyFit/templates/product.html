@@ -1,0 +1,2117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4B3328">
+
+    <title>{{ product.name }} | ClothyFit</title>
+    <meta name="description" content="{{ product.description or 'Discover premium everyday fashion at GENFIT.' }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar-final.css') }}">
+
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+
+    <style>
+        :root {
+            --cream: #F8F4EC;
+            --beige: #E8DCC8;
+            --sand: #B99B7B;
+            --brown: #4B3328;
+            --dark: #29211D;
+            --muted: #806653;
+            --border: #E2D4C2;
+            --white: #FFFDF9;
+            --gold: #B38A4C;
+            --success: #426B4B;
+            --danger: #A33C32;
+            --shadow: 0 18px 55px rgba(75, 51, 40, .09);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--cream);
+            color: var(--dark);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        button, input, select, textarea {
+            font: inherit;
+        }
+
+        button {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .gf-product-page {
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* BREADCRUMB */
+
+        .gf-breadcrumb {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 24px 28px 18px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            align-items: center;
+            color: #9A8878;
+            font-size: 12px;
+            letter-spacing: .5px;
+        }
+
+        .gf-breadcrumb a {
+            color: var(--muted);
+            text-decoration: none;
+            transition: color .2s ease;
+        }
+
+        .gf-breadcrumb a:hover {
+            color: var(--brown);
+        }
+
+        .gf-breadcrumb-current {
+            color: var(--brown);
+            font-weight: 700;
+        }
+
+        /* MAIN PRODUCT LAYOUT */
+
+        .gf-product-layout {
+            width: min(1320px, calc(100% - 56px));
+            margin: 12px auto 100px;
+            display: grid;
+            grid-template-columns: minmax(0, 1.08fr) minmax(390px, .92fr);
+            gap: clamp(40px, 6vw, 88px);
+            align-items: start;
+        }
+
+        /* GALLERY */
+
+        .gf-gallery {
+            min-width: 0;
+            position: relative;
+        }
+
+        .gf-gallery-main {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 4.65;
+            overflow: hidden;
+            background: var(--beige);
+            border-radius: 4px;
+        }
+
+        .gf-gallery-main img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .7s cubic-bezier(.2,.7,.2,1), opacity .25s ease;
+        }
+
+        .gf-gallery-main:hover img {
+            transform: scale(1.035);
+        }
+
+        .gf-gallery-main img.gf-image-error {
+            opacity: 0;
+        }
+
+        .gf-image-placeholder {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 10px;
+            color: var(--muted);
+            text-align: center;
+            padding: 25px;
+        }
+
+        .gf-image-placeholder strong {
+            font-family: 'Outfit', sans-serif;
+            font-size: 25px;
+            letter-spacing: 3px;
+        }
+
+        .gf-image-placeholder span {
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        .gf-gallery-label {
+            position: absolute;
+            top: 18px;
+            left: 18px;
+            z-index: 2;
+            background: var(--brown);
+            color: var(--cream);
+            padding: 9px 13px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .gf-discount-badge {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            z-index: 2;
+            background: var(--cream);
+            color: var(--brown);
+            padding: 9px 13px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .gf-gallery-thumbnails {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 11px;
+            margin-top: 13px;
+        }
+
+        .gf-thumbnail {
+            border: 1px solid transparent;
+            background: var(--beige);
+            padding: 0;
+            cursor: pointer;
+            aspect-ratio: 1 / 1.12;
+            overflow: hidden;
+            transition: border-color .2s ease, opacity .2s ease, transform .2s ease;
+        }
+
+        .gf-thumbnail:hover {
+            transform: translateY(-3px);
+        }
+
+        .gf-thumbnail.active {
+            border: 2px solid var(--brown);
+        }
+
+        .gf-thumbnail img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gf-thumbnail:focus-visible,
+        .gf-size-btn:focus-visible,
+        .gf-color-btn:focus-visible {
+            outline: 2px solid var(--brown);
+            outline-offset: 3px;
+        }
+
+        .gf-gallery-caption {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 13px;
+            color: #9A8878;
+            font-size: 10px;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+        }
+
+        /* PRODUCT INFO */
+
+        .gf-product-info {
+            min-width: 0;
+            padding: 8px 0 0;
+        }
+
+        .gf-product-kicker {
+            color: #A17C58;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .gf-product-info h1 {
+            color: var(--brown);
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(34px, 4vw, 51px);
+            font-weight: 800;
+            line-height: 1.08;
+            letter-spacing: -.9px;
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .gf-product-brand {
+            color: var(--muted);
+            font-size: 13px;
+            margin: 13px 0 0;
+        }
+
+        .gf-rating-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 21px;
+            font-size: 12px;
+        }
+
+        .gf-stars {
+            color: var(--gold);
+            letter-spacing: 2px;
+            font-size: 17px;
+        }
+
+        .gf-rating-number {
+            font-weight: 800;
+            color: var(--brown);
+        }
+
+        .gf-review-link {
+            color: var(--muted);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            cursor: pointer;
+        }
+
+        /* PRICE */
+
+        .gf-price-area {
+            margin-top: 28px;
+            padding: 23px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .gf-price-line {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .gf-selling-price {
+            font-family: 'Outfit', sans-serif;
+            font-size: 37px;
+            font-weight: 800;
+            color: var(--brown);
+            letter-spacing: -.5px;
+        }
+
+        .gf-mrp {
+            font-size: 16px;
+            color: #A39587;
+            text-decoration: line-through;
+        }
+
+        .gf-discount-text {
+            color: var(--success);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: .5px;
+        }
+
+        .gf-savings {
+            color: var(--success);
+            font-size: 12px;
+            margin-top: 8px;
+            font-weight: 700;
+        }
+
+        .gf-tax-note {
+            color: #9A8878;
+            font-size: 10px;
+            margin-top: 8px;
+        }
+
+        .gf-product-description {
+            color: #756253;
+            font-size: 14px;
+            line-height: 1.9;
+            margin: 24px 0;
+            white-space: pre-line;
+        }
+
+        .gf-section-divider {
+            border: 0;
+            height: 1px;
+            background: var(--border);
+            margin: 24px 0;
+        }
+
+        /* VARIANT AND SIZE SELECTION */
+
+        .gf-option-section {
+            margin-top: 24px;
+        }
+
+        .gf-option-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .gf-option-title {
+            display: block;
+            color: var(--brown);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .gf-option-current {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .gf-color-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .gf-color-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            border: 0;
+            background: transparent;
+            padding: 4px;
+            cursor: pointer;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .gf-color-circle {
+            width: 36px;
+            height: 36px;
+            border: 3px solid var(--cream);
+            outline: 1px solid var(--sand);
+            border-radius: 50%;
+            transition: transform .2s ease, outline .2s ease;
+        }
+
+        .gf-color-btn:hover .gf-color-circle {
+            transform: scale(1.08);
+        }
+
+        .gf-color-btn.active .gf-color-circle {
+            outline: 2px solid var(--brown);
+            outline-offset: 2px;
+        }
+
+        .gf-color-btn.active {
+            color: var(--brown);
+        }
+
+        .gf-size-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .gf-size-btn {
+            min-width: 53px;
+            height: 47px;
+            padding: 0 13px;
+            border: 1px solid #CDBBA6;
+            background: var(--white);
+            color: var(--brown);
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .gf-size-btn:hover:not(:disabled) {
+            border-color: var(--brown);
+            transform: translateY(-2px);
+        }
+
+        .gf-size-btn.active {
+            background: var(--brown);
+            border-color: var(--brown);
+            color: var(--cream);
+        }
+
+        .gf-size-btn:disabled {
+            opacity: .35;
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+
+        .gf-size-select {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .gf-stock-message {
+            margin: 12px 0 0;
+            color: var(--success);
+            font-size: 11px;
+            font-weight: 700;
+            min-height: 17px;
+        }
+
+        .gf-stock-message.out-stock {
+            color: var(--danger);
+        }
+
+        /* QUANTITY */
+
+        .gf-quantity-section {
+            margin-top: 27px;
+        }
+
+        .gf-quantity-control {
+            display: flex;
+            width: fit-content;
+            align-items: center;
+            border: 1px solid #CDBBA6;
+            background: var(--white);
+            margin-top: 13px;
+        }
+
+        .gf-quantity-control button {
+            width: 43px;
+            height: 43px;
+            border: 0;
+            background: var(--beige);
+            color: var(--brown);
+            font-size: 19px;
+            cursor: pointer;
+            transition: background .2s ease;
+        }
+
+        .gf-quantity-control button:hover {
+            background: #D6C3A9;
+        }
+
+        .gf-quantity-control input {
+            width: 52px;
+            height: 43px;
+            border: 0;
+            outline: 0;
+            text-align: center;
+            color: var(--brown);
+            font-weight: 800;
+            background: transparent;
+            appearance: textfield;
+            -moz-appearance: textfield;
+        }
+
+        .gf-quantity-control input::-webkit-inner-spin-button,
+        .gf-quantity-control input::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        /* ACTION BUTTONS */
+
+        .gf-action-buttons {
+            display: grid;
+            grid-template-columns: 54px 1fr 1fr;
+            gap: 10px;
+            margin-top: 28px;
+        }
+
+        .gf-wishlist-btn {
+            width: 54px;
+            height: 54px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid var(--sand);
+            background: transparent;
+            color: var(--brown);
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .gf-wishlist-btn:hover,
+        .gf-wishlist-btn.is-active {
+            background: var(--beige);
+            border-color: var(--brown);
+        }
+
+        .gf-wishlist-btn.is-active svg {
+            fill: var(--brown);
+        }
+
+        .gf-wishlist-btn svg {
+            width: 21px;
+            height: 21px;
+        }
+
+        .gf-add-button,
+        .gf-buy-button {
+            position: relative;
+            min-height: 54px;
+            border: 1px solid var(--brown);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            cursor: pointer;
+            overflow: hidden;
+            transition: .25s ease;
+        }
+
+        .gf-add-button {
+            background: var(--beige);
+            color: var(--brown);
+        }
+
+        .gf-buy-button {
+            background: var(--brown);
+            color: var(--cream);
+        }
+
+        .gf-add-button:hover:not(:disabled) {
+            background: var(--brown);
+            color: var(--cream);
+            transform: translateY(-2px);
+        }
+
+        .gf-buy-button:hover:not(:disabled) {
+            background: #2E201A;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(75, 51, 40, .17);
+        }
+
+        .gf-add-button:disabled,
+        .gf-buy-button:disabled {
+            opacity: .4;
+            cursor: not-allowed;
+        }
+
+        .gf-action-buttons button:focus-visible {
+            outline: 2px solid var(--brown);
+            outline-offset: 3px;
+        }
+
+        /* PRODUCT BENEFITS */
+
+        .gf-product-benefits {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 32px;
+            padding: 22px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .gf-benefit {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .gf-benefit-icon {
+            width: 35px;
+            height: 35px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            font-size: 15px;
+        }
+
+        .gf-benefit strong {
+            display: block;
+            color: var(--brown);
+            font-size: 10px;
+            letter-spacing: .5px;
+        }
+
+        .gf-back-link {
+            display: inline-block;
+            margin-top: 28px;
+            color: var(--brown);
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .gf-back-link:hover {
+            color: #A17C58;
+        }
+
+        /* BRAND STRIP */
+
+        .gf-product-brand-strip {
+            background: var(--brown);
+            color: var(--cream);
+            padding: 28px 20px;
+            text-align: center;
+        }
+
+        .gf-product-brand-strip p {
+            margin: 0;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(19px, 3vw, 27px);
+            letter-spacing: 1px;
+        }
+
+        .gf-product-brand-strip span {
+            display: block;
+            margin-top: 8px;
+            color: #D4BDA2;
+            font-size: 9px;
+            letter-spacing: 3px;
+        }
+
+        /* REVIEWS */
+
+        .gf-product-reviews {
+            padding: 85px 25px;
+            background: var(--beige);
+            color: var(--brown);
+        }
+
+        .gf-reviews-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .gf-review-kicker {
+            color: #987452;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+
+        .gf-reviews-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(34px, 5vw, 49px);
+            font-weight: 500;
+            margin: 10px 0;
+        }
+
+        .gf-reviews-heading em {
+            font-weight: 500;
+        }
+
+        .gf-review-note {
+            max-width: 600px;
+            color: #765E4E;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .gf-review-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin: 30px 0 45px;
+            padding: 30px;
+            background: var(--cream);
+            border: 1px solid rgba(75, 51, 40, .08);
+        }
+
+        .gf-review-form label {
+            display: grid;
+            gap: 9px;
+            color: var(--brown);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .5px;
+        }
+
+        .gf-review-form input,
+        .gf-review-form select,
+        .gf-review-form textarea {
+            width: 100%;
+            min-height: 46px;
+            padding: 13px;
+            border: 1px solid #D7C6B4;
+            border-radius: 0;
+            background: white;
+            color: var(--brown);
+            outline: none;
+            font-size: 13px;
+        }
+
+        .gf-review-form input:focus,
+        .gf-review-form select:focus,
+        .gf-review-form textarea:focus {
+            border-color: var(--brown);
+        }
+
+        .gf-review-full {
+            grid-column: 1 / -1;
+        }
+
+        .gf-review-form textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .gf-review-submit {
+            justify-self: start;
+            min-height: 48px;
+            padding: 0 25px;
+            border: 1px solid var(--brown);
+            background: var(--brown);
+            color: var(--cream);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .gf-review-submit:hover {
+            background: #2E201A;
+        }
+
+        .gf-review-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .gf-review-card {
+            padding: 25px;
+            background: var(--cream);
+            border: 1px solid rgba(75, 51, 40, .07);
+        }
+
+        .gf-review-card-stars {
+            color: var(--gold);
+            letter-spacing: 2px;
+            margin-bottom: 13px;
+        }
+
+        .gf-review-card strong {
+            font-size: 13px;
+        }
+
+        .gf-review-card p {
+            color: #756253;
+            font-size: 13px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .gf-review-card small {
+            color: #9A8878;
+            font-size: 9px;
+            letter-spacing: 1.5px;
+        }
+
+        .gf-no-reviews {
+            grid-column: 1 / -1;
+            padding: 25px;
+            background: var(--cream);
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 950px) {
+            .gf-product-layout {
+                grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+                gap: 35px;
+            }
+
+            .gf-product-info h1 {
+                font-size: 37px;
+            }
+
+            .gf-action-buttons {
+                grid-template-columns: 50px 1fr;
+            }
+
+            .gf-wishlist-btn {
+                width: 50px;
+                height: 52px;
+                grid-row: 1 / 3;
+            }
+
+            .gf-add-button,
+            .gf-buy-button {
+                min-height: 48px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .gf-breadcrumb {
+                padding: 18px 18px 12px;
+                font-size: 11px;
+            }
+
+            .gf-product-layout {
+                width: calc(100% - 36px);
+                grid-template-columns: 1fr;
+                gap: 30px;
+                margin-top: 8px;
+                margin-bottom: 65px;
+            }
+
+            .gf-gallery-main {
+                aspect-ratio: 1 / 1.08;
+            }
+
+            .gf-gallery-thumbnails {
+                grid-template-columns: repeat(5, minmax(0, 1fr));
+                gap: 7px;
+            }
+
+            .gf-thumbnail {
+                aspect-ratio: 1 / 1.1;
+            }
+
+            .gf-product-info {
+                padding-top: 8px;
+            }
+
+            .gf-product-info h1 {
+                font-size: 36px;
+            }
+
+            .gf-selling-price {
+                font-size: 32px;
+            }
+
+            .gf-product-reviews {
+                padding: 60px 18px;
+            }
+
+            .gf-review-form {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .gf-product-info h1 {
+                font-size: 31px;
+            }
+
+            .gf-action-buttons {
+                grid-template-columns: 48px 1fr 1fr;
+                gap: 7px;
+            }
+
+            .gf-wishlist-btn {
+                width: 48px;
+                height: 50px;
+                grid-row: auto;
+            }
+
+            .gf-add-button,
+            .gf-buy-button {
+                min-height: 50px;
+                padding: 0 5px;
+                font-size: 9px;
+                letter-spacing: .4px;
+            }
+
+            .gf-product-benefits {
+                grid-template-columns: 1fr;
+            }
+
+            .gf-review-form,
+            .gf-review-list {
+                grid-template-columns: 1fr;
+            }
+
+            .gf-review-full {
+                grid-column: auto;
+            }
+
+            .gf-review-submit {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    
+        /* Premium ClothyFit product-page refinements */
+        .gf-product-layout { gap: clamp(28px, 4.5vw, 68px); }
+        .gf-gallery-main { border-radius: 12px; box-shadow: 0 18px 48px rgba(75,51,40,.10); }
+        .gf-thumbnail { border-radius: 8px; }
+        .gf-product-info { padding: clamp(18px,2.5vw,30px); background: #fffdf9; border: 1px solid #eee4d8; border-radius: 14px; box-shadow: 0 14px 38px rgba(75,51,40,.055); }
+        .gf-product-info h1 { letter-spacing: -1.2px; }
+        .gf-size-btn { border-radius: 8px; min-width: 56px; }
+        .gf-size-btn.active { box-shadow: 0 5px 13px rgba(75,51,40,.18); }
+        .gf-color-circle { width: 39px; height: 39px; }
+        .gf-add-button,.gf-buy-button,.gf-wishlist-btn { border-radius: 9px; }
+        .gf-product-benefits { border-radius: 11px; }
+        @media(max-width:900px) { .gf-product-info { padding: 20px; } }
+        @media(max-width:650px) { .gf-product-layout { width: calc(100% - 28px); gap: 25px; margin-bottom: 55px; } .gf-product-info { padding: 17px; border-radius: 11px; } .gf-gallery-main { border-radius: 9px; } }
+
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/size-chart.css') }}">
+</head>
+
+<body>
+
+{% include 'includes/navbar.html' %}
+
+<div class="gf-product-page">
+
+    <!-- BREADCRUMB -->
+    <nav class="gf-breadcrumb" aria-label="Breadcrumb">
+        <a href="{{ url_for('home') }}">HOME</a>
+        <span>/</span>
+        <a href="{{ url_for('category', type=product.category) }}">{{ product.category }}</a>
+        <span>/</span>
+        <span class="gf-breadcrumb-current">{{ product.name }}</span>
+    </nav>
+
+    <main class="gf-product-layout">
+
+        <!-- PRODUCT GALLERY -->
+        <section class="gf-gallery" aria-label="Product images">
+
+            <div class="gf-gallery-main">
+
+                <div class="gf-image-placeholder" id="gfImagePlaceholder">
+                    <strong>ClothyFit</strong>
+                    <span>STYLE THAT DEFINES YOU</span>
+                </div>
+
+                <img
+                    id="mainProductImage"
+                    src=""
+                    alt="{{ product.name }}"
+                    fetchpriority="high"
+                >
+
+                <div class="gf-gallery-label">ClothyFit COLLECTION</div>
+
+                {% if product.discount|default(0)|float > 0 %}
+                    <div class="gf-discount-badge">
+                        {{ product.discount|int }}% OFF
+                    </div>
+                {% endif %}
+
+            </div>
+
+            <div class="gf-gallery-thumbnails" id="productThumbnails"></div>
+
+            <div class="gf-gallery-caption">
+                <span>Premium everyday wear</span>
+                <span>ClothyFit ORIGINAL</span>
+            </div>
+
+        </section>
+
+        <!-- PRODUCT INFORMATION -->
+        <section class="gf-product-info">
+
+            <div class="gf-product-kicker">
+                {{ product.category }}
+            </div>
+
+            <h1>{{ product.name }}</h1>
+
+            {% if product.brand %}
+                <p class="gf-product-brand">
+                    Brand: {{ product.brand }}
+                </p>
+            {% endif %}
+
+            <!-- RATING -->
+            <div class="gf-rating-row">
+                {% set rating_value = product.rating|default(0)|float %}
+
+                <span class="gf-stars">
+                    {% for i in range(1, 6) %}
+                        {% if rating_value >= i %}
+                            ★
+                        {% elif rating_value >= i - 0.5 %}
+                            ½
+                        {% else %}
+                            ☆
+                        {% endif %}
+                    {% endfor %}
+                </span>
+
+                <span class="gf-rating-number">
+                    {{ "%.1f"|format(rating_value) }}/5
+                </span>
+
+                <a href="#customer-reviews" class="gf-review-link">
+                    {{ product.review_count|default(0) }} reviews
+                </a>
+            </div>
+
+            <!-- PRICE -->
+            {% set selling_price = product.selling_price|default(product.price)|float %}
+            {% set mrp_price = product.mrp|default(product.price)|float %}
+            {% set discount_value = product.discount|default(0)|float %}
+
+            <div class="gf-price-area">
+
+                <div class="gf-price-line">
+
+                    <span class="gf-selling-price">
+                        ₹{{ "%.2f"|format(selling_price) }}
+                    </span>
+
+                    {% if discount_value > 0 or mrp_price > selling_price %}
+                        <span class="gf-mrp">
+                            ₹{{ "%.2f"|format(mrp_price) }}
+                        </span>
+
+                        <span class="gf-discount-text">
+                            {{ discount_value|int }}% OFF
+                        </span>
+                    {% endif %}
+
+                </div>
+
+                {% if mrp_price > selling_price %}
+                    <div class="gf-savings">
+                        You save ₹{{ "%.2f"|format(mrp_price - selling_price) }}
+                    </div>
+                {% endif %}
+
+                <div class="gf-tax-note">
+                    Inclusive of applicable taxes
+                </div>
+                <div style="display:flex;align-items:center;gap:9px;margin-top:14px;padding:12px 14px;background:#f8f4ec;border:1px solid #e8dcc8;border-radius:10px;color:#4b3328;font-size:13px;line-height:1.5;">
+                    <span style="font-size:19px">↩</span>
+                    <span><strong>7-Day Return & Exchange</strong><br><span style="color:#78675d">Eligible products can be requested for return or exchange within 7 days of delivery. <a href="{{ url_for('terms_and_conditions') }}" style="color:#684b3d;font-weight:700">View policy</a></span></span>
+                </div>
+
+            </div>
+
+            <!-- DESCRIPTION -->
+            <p class="gf-product-description">
+                {{ product.description or "Discover everyday style with GENFIT. Designed for comfort, confidence and effortless everyday fashion." }}
+            </p>
+
+            <hr class="gf-section-divider">
+
+            <!-- COLOUR SELECTION -->
+            <div class="gf-option-section" id="colorSection" style="display:none;">
+
+                <div class="gf-option-heading">
+                    <span class="gf-option-title">Select Colour</span>
+                    <span class="gf-option-current" id="selectedColorName"></span>
+                </div>
+
+                <div class="gf-color-options" id="colorOptions"></div>
+
+            </div>
+
+            <!-- SIZE SELECTION -->
+            <div class="gf-option-section">
+
+                <div class="gf-option-heading">
+                    <label class="gf-option-title" id="sizeTitle" for="product-size">Select Size</label>
+                    <button type="button" class="cf-size-guide-trigger" id="openSizeGuide">Size Guide ↗</button>
+                </div>
+
+                <div class="gf-size-options" id="sizeOptions"></div>
+
+                <select
+                    id="product-size"
+                    class="gf-size-select"
+                    aria-hidden="true"
+                    tabindex="-1"
+                >
+                    <option value="">Choose your size</option>
+                </select>
+
+                <p class="gf-stock-message" id="stock-message" aria-live="polite">
+                    Please select your size.
+                </p>
+
+            </div>
+
+            <!-- QUANTITY -->
+            <div class="gf-quantity-section">
+
+                <label class="gf-option-title" for="product-quantity">
+                    Quantity
+                </label>
+
+                <div class="gf-quantity-control">
+
+                    <button
+                        type="button"
+                        id="quantity-minus"
+                        aria-label="Decrease quantity"
+                    >−</button>
+
+                    <input
+                        type="number"
+                        id="product-quantity"
+                        value="1"
+                        min="1"
+                        max="0"
+                        inputmode="numeric"
+                        aria-label="Product quantity"
+                    >
+
+                    <button
+                        type="button"
+                        id="quantity-plus"
+                        aria-label="Increase quantity"
+                    >+</button>
+
+                </div>
+
+            </div>
+
+            <!-- ACTION BUTTONS -->
+            <div class="gf-action-buttons">
+
+                <button
+                    type="button"
+                    class="gf-wishlist-btn"
+                    id="productWishlistButton"
+                    data-product="{}"
+                    aria-label="Add to wishlist"
+                    title="Add to wishlist"
+                    aria-pressed="false"
+                >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="1.7" stroke-linecap="round"
+                         stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>
+                    </svg>
+                </button>
+
+                <button
+                    type="button"
+                    class="add-to-cart gf-add-button"
+                    data-product="{}"
+                    disabled
+                >
+                    ADD TO CART
+                </button>
+
+                <button
+                    type="button"
+                    class="buy-now gf-buy-button"
+                    data-product="{}"
+                    disabled
+                >
+                    BUY NOW →
+                </button>
+
+            </div>
+
+            <!-- BENEFITS -->
+            <div class="gf-product-benefits">
+
+                <div class="gf-benefit">
+                    <span class="gf-benefit-icon">🚚</span>
+                    <div>
+                        <strong>DELIVERY</strong>
+                        Delivery availability at checkout
+                    </div>
+                </div>
+
+                <div class="gf-benefit">
+                    <span class="gf-benefit-icon">🔒</span>
+                    <div>
+                        <strong>SECURE SHOPPING</strong>
+                        Safe shopping experience
+                    </div>
+                </div>
+
+                <div class="gf-benefit">
+                    <span class="gf-benefit-icon">✦</span>
+                    <div>
+                        <strong>QUALITY</strong>
+                        Quality-focused everyday wear
+                    </div>
+                </div>
+
+                <div class="gf-benefit">
+                    <span class="gf-benefit-icon">♡</span>
+                    <div>
+                        <strong>YOUR STYLE</strong>
+                        Made for your everyday look
+                    </div>
+                </div>
+
+            </div>
+
+            <a href="{{ url_for('home') }}" class="gf-back-link">
+                ← CONTINUE SHOPPING
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- BRAND STRIP -->
+    <section class="gf-product-brand-strip">
+        <p>Wear Your Generation.</p>
+        <span>ClothyFit — STYLE THAT DEFINES YOU</span>
+    </section>
+
+    <!-- CUSTOMER REVIEWS -->
+    <section class="gf-product-reviews" id="customer-reviews">
+
+        <div class="gf-reviews-inner">
+
+            <p class="gf-review-kicker">REAL EXPERIENCES</p>
+
+            <h2 class="gf-reviews-heading">
+                Customer <em>Reviews</em>
+            </h2>
+
+            <p class="gf-review-note">
+                Your experience matters to us. Share your thoughts about this product.
+                Reviews are checked by our team before appearing publicly.
+            </p>
+
+            <form
+                class="gf-review-form"
+                method="POST"
+                action="{{ url_for('submit_product_review', product_id=product.id) }}"
+            >
+
+                <label>
+                    YOUR NAME
+                    <input
+                        type="text"
+                        name="customer_name"
+                        maxlength="80"
+                        required
+                        placeholder="Enter your name"
+                    >
+                </label>
+
+                <label>
+                    YOUR RATING
+                    <select name="rating" required>
+                        <option value="5">★★★★★ — Excellent</option>
+                        <option value="4">★★★★☆ — Very good</option>
+                        <option value="3">★★★☆☆ — Good</option>
+                        <option value="2">★★☆☆☆ — Fair</option>
+                        <option value="1">★☆☆☆☆ — Poor</option>
+                    </select>
+                </label>
+
+                <label class="gf-review-full">
+                    YOUR REVIEW
+                    <textarea
+                        name="review_text"
+                        rows="4"
+                        maxlength="600"
+                        required
+                        placeholder="Tell us what you liked about this product..."
+                    ></textarea>
+                </label>
+
+                <button type="submit" class="gf-review-submit">
+                    SUBMIT REVIEW ↗
+                </button>
+
+            </form>
+
+            <div class="gf-review-list">
+
+                {% for review in product_reviews %}
+
+                    <article class="gf-review-card">
+
+                        <div class="gf-review-card-stars">
+                            {{ '★' * (review.rating|int) }}{{ '☆' * (5-review.rating|int) }}
+                        </div>
+
+                        <strong>{{ review.customer_name }}</strong>
+
+                        <p>{{ review.review_text }}</p>
+
+                        <small>ClothyFit CUSTOMER REVIEW</small>
+
+                    </article>
+
+                {% else %}
+
+                    <p class="gf-no-reviews">
+                        No approved reviews yet. Be the first to share your experience.
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+    {% if related_products %}
+    <section class="gf-related-products" aria-label="Related products">
+        <div class="gf-reviews-inner">
+            <p class="gf-review-kicker">YOU MAY ALSO LIKE</p>
+            <h2 class="gf-reviews-heading">Related <em>Products</em></h2>
+            <div class="gf-related-grid">
+                {% for related in related_products %}
+                {% set related_image = related.image or ((related.images or [])|first) %}
+                <a class="gf-related-card" href="{{ url_for('product', product_id=related.id) }}">
+                    {% if related_image %}
+                    <img src="{% if related_image.startswith('http://') or related_image.startswith('https://') or related_image.startswith('/') %}{{ related_image }}{% elif related_image.startswith('static/') %}/{{ related_image }}{% elif related_image.startswith('uploads/') %}/static/{{ related_image }}{% else %}{{ url_for('static', filename='uploads/' + related_image) }}{% endif %}" alt="{{ related.name }}" loading="lazy">
+                    {% else %}<div class="gf-related-placeholder">ClothyFit</div>{% endif %}
+                    <strong>{{ related.name }}</strong>
+                    <span>₹{{ '%.2f'|format(related.price|default(related.selling_price|default(0), true)|float) }}</span>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    <style>
+      .gf-related-products{padding:55px 20px 70px;background:#f8f5ee}
+      .gf-related-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:26px}
+      .gf-related-card{display:flex;flex-direction:column;gap:9px;color:inherit;text-decoration:none;min-width:0}
+      .gf-related-card img,.gf-related-placeholder{width:100%;aspect-ratio:3/4;object-fit:cover;background:#eee5d8;border-radius:8px}
+      .gf-related-placeholder{display:grid;place-items:center}.gf-related-card strong{font-size:14px}.gf-related-card span{font-weight:700}
+      @media(max-width:700px){.gf-related-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+    </style>
+    {% endif %}
+
+</div>
+
+
+    <!-- PRODUCT SIZE GUIDE MODAL -->
+    <div class="cf-size-guide-backdrop" id="sizeGuideBackdrop" aria-hidden="true">
+        <section class="cf-size-guide-dialog" role="dialog" aria-modal="true" aria-labelledby="sizeGuideTitle">
+            <div class="cf-size-guide-head">
+                <div><h2 id="sizeGuideTitle">SIZE GUIDE</h2><p>Find your perfect fit · {{ product.name }}</p></div>
+                <button type="button" class="cf-size-guide-close" id="closeSizeGuide" aria-label="Close size guide">×</button>
+            </div>
+            <div class="cf-size-unit-switch" role="group" aria-label="Measurement unit">
+                <button type="button" data-size-unit="cm" aria-pressed="true">CM</button>
+                <button type="button" data-size-unit="inches" aria-pressed="false">INCHES</button>
+            </div>
+            <div class="cf-size-guide-table-wrap">
+                <table class="cf-size-guide-table">
+                    <thead id="customerSizeChartHead"></thead>
+                    <tbody id="customerSizeChartBody"></tbody>
+                </table>
+            </div>
+            <p class="cf-size-guide-footnote">Measurements are garment measurements and may vary slightly. A dash (—) means the size or measurement is not available for this product.</p>
+        </section>
+    </div>
+
+<script>
+"use strict";
+
+/* ==========================================
+   ClothyFit PRODUCT DETAILS
+   Works with existing script.js cart system
+========================================== */
+
+(function () {
+
+    if (window.__GENFIT_PRODUCT_PAGE_READY__) return;
+    window.__GENFIT_PRODUCT_PAGE_READY__ = true;
+
+    const originalProduct = {{ product | tojson }};
+    const sizeChartData = {{ size_chart | tojson }};
+    let sizeChartUnit = "cm";
+
+    const rawVariants = Array.isArray(originalProduct.variants)
+        ? originalProduct.variants
+        : [];
+
+    const legacyImages = Array.isArray(originalProduct.images)
+        ? originalProduct.images
+        : (originalProduct.image ? [originalProduct.image] : []);
+
+    const legacyVariant = {
+        id: "default",
+        color: originalProduct.color || "Default",
+        color_hex: "#654321",
+        images: legacyImages,
+        sizes: Array.isArray(originalProduct.sizes)
+            ? originalProduct.sizes
+            : [],
+        size_stock: originalProduct.size_stock || {},
+        stock: Number(originalProduct.stock) || 0
+    };
+
+    const variants = rawVariants.length
+        ? rawVariants
+        : [legacyVariant];
+
+    let selectedVariantIndex = 0;
+    let selectedSize = "";
+    let selectedStock = 0;
+
+    const mainImage = document.getElementById("mainProductImage");
+    const placeholder = document.getElementById("gfImagePlaceholder");
+    const thumbnails = document.getElementById("productThumbnails");
+
+    const colorSection = document.getElementById("colorSection");
+    const colorOptions = document.getElementById("colorOptions");
+    const selectedColorName = document.getElementById("selectedColorName");
+
+    const sizeOptions = document.getElementById("sizeOptions");
+    const sizeSelect = document.getElementById("product-size");
+    const sizeTitle = document.getElementById("sizeTitle");
+    const sizeGuideBackdrop = document.getElementById("sizeGuideBackdrop");
+    const sizeGuideHead = document.getElementById("customerSizeChartHead");
+    const sizeGuideBody = document.getElementById("customerSizeChartBody");
+
+    const stockMessage = document.getElementById("stock-message");
+    const quantityInput = document.getElementById("product-quantity");
+
+    const minusButton = document.getElementById("quantity-minus");
+    const plusButton = document.getElementById("quantity-plus");
+
+    const addCartButton = document.querySelector(".add-to-cart");
+    const buyNowButton = document.querySelector(".buy-now");
+    const wishlistButton = document.getElementById("productWishlistButton");
+
+    if (
+        !mainImage || !thumbnails || !colorSection ||
+        !sizeOptions || !sizeSelect || !quantityInput ||
+        !addCartButton || !buyNowButton || !wishlistButton
+    ) {
+        console.error("GENFIT: Product page elements are missing.");
+        return;
+    }
+
+    /* IMAGE URL */
+
+    function getImageUrl(filename) {
+        if (!filename) return "";
+
+        const path = String(filename).trim();
+
+        if (
+            path.startsWith("https://") ||
+            path.startsWith("http://") ||
+            path.startsWith("data:")
+        ) {
+            return path;
+        }
+
+        if (path.startsWith("/")) return path;
+
+        if (path.startsWith("static/")) return "/" + path;
+
+        if (path.startsWith("uploads/")) {
+            return "/static/" + path;
+        }
+
+        return "/static/uploads/" + encodeURIComponent(path);
+    }
+
+    function getCurrentVariant() {
+        return variants[selectedVariantIndex] || legacyVariant;
+    }
+
+    /* STOCK */
+
+    function getStockForSize(variant, size) {
+        if (!variant) return 0;
+
+        const sizes = Array.isArray(variant.sizes)
+            ? variant.sizes
+            : [];
+
+        if (!sizes.length) {
+            return Math.max(0, Number(variant.stock) || 0);
+        }
+
+        if (!size) return 0;
+
+        const sizeStock = variant.size_stock || {};
+        const stock = Number(sizeStock[size]);
+
+        return Number.isFinite(stock)
+            ? Math.max(0, Math.floor(stock))
+            : 0;
+    }
+
+    function getCurrentImages(variant) {
+        if (Array.isArray(variant.images)) {
+            return variant.images.filter(Boolean);
+        }
+
+        return [];
+    }
+
+    /* MAIN IMAGE */
+
+    function showMainImage(filename) {
+        const imageUrl = getImageUrl(filename);
+
+        if (!imageUrl) {
+            mainImage.removeAttribute("src");
+            placeholder.style.display = "flex";
+            return;
+        }
+
+        placeholder.style.display = "none";
+        mainImage.classList.remove("gf-image-error");
+        mainImage.style.opacity = ".35";
+
+        mainImage.onload = function () {
+            this.style.opacity = "1";
+            placeholder.style.display = "none";
+        };
+
+        mainImage.onerror = function () {
+            this.classList.add("gf-image-error");
+            placeholder.style.display = "flex";
+        };
+
+        mainImage.src = imageUrl;
+    }
+
+    /* GALLERY */
+
+    function renderGallery(variant) {
+        const images = getCurrentImages(variant);
+
+        thumbnails.innerHTML = "";
+
+        if (!images.length) {
+            mainImage.removeAttribute("src");
+            placeholder.style.display = "flex";
+            return;
+        }
+
+        showMainImage(images[0]);
+
+        images.forEach(function (filename, index) {
+            const imageUrl = getImageUrl(filename);
+
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "gf-thumbnail";
+            button.setAttribute(
+                "aria-label",
+                "View product image " + (index + 1)
+            );
+
+            if (index === 0) button.classList.add("active");
+
+            const image = document.createElement("img");
+            image.src = imageUrl;
+            image.alt = (originalProduct.name || "ClothyFit product") +
+                " image " + (index + 1);
+            image.loading = index === 0 ? "eager" : "lazy";
+
+            image.onerror = function () {
+                button.style.display = "none";
+            };
+
+            button.appendChild(image);
+
+            button.addEventListener("click", function () {
+                thumbnails.querySelectorAll(".gf-thumbnail").forEach(
+                    item => item.classList.remove("active")
+                );
+
+                button.classList.add("active");
+                showMainImage(filename);
+            });
+
+            thumbnails.appendChild(button);
+        });
+    }
+
+    /* COLOUR OPTIONS */
+
+    function renderColorOptions() {
+        colorOptions.innerHTML = "";
+
+        if (variants.length <= 1) {
+            colorSection.style.display = "none";
+            return;
+        }
+
+        colorSection.style.display = "block";
+
+        variants.forEach(function (variant, index) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "gf-color-btn";
+            button.setAttribute(
+                "aria-label",
+                "Select colour " + (variant.color || "Colour")
+            );
+            button.setAttribute("aria-pressed", "false");
+
+            const circle = document.createElement("span");
+            circle.className = "gf-color-circle";
+
+            const hex = String(variant.color_hex || "");
+            circle.style.backgroundColor =
+                /^#[0-9a-fA-F]{6}$/.test(hex) ? hex : "#654321";
+
+            const label = document.createElement("span");
+            label.textContent = variant.color || "Colour";
+
+            button.append(circle, label);
+
+            button.addEventListener("click", function () {
+                selectVariant(index);
+            });
+
+            colorOptions.appendChild(button);
+        });
+    }
+
+    /* BUTTON STATE */
+
+    function updateActionButtons() {
+        const variant = getCurrentVariant();
+        const sizes = Array.isArray(variant.sizes)
+            ? variant.sizes
+            : [];
+
+        let available = false;
+
+        if (sizes.length) {
+            available = Boolean(selectedSize && selectedStock > 0);
+        } else {
+            available = Number(variant.stock) > 0;
+        }
+
+        addCartButton.disabled = !available;
+        buyNowButton.disabled = !available;
+
+        updateProductButtonData();
+    }
+
+    /* BUILD PRODUCT DATA FOR CART */
+
+    function buildCartProduct() {
+        const variant = getCurrentVariant();
+        const images = getCurrentImages(variant);
+
+        const price = Number(
+            originalProduct.selling_price ??
+            originalProduct.price ??
+            0
+        );
+
+        const mrp = Number(
+            originalProduct.mrp ??
+            originalProduct.price ??
+            price
+        );
+
+        const quantity = Math.max(
+            1,
+            Math.floor(Number(quantityInput.value) || 1)
+        );
+
+        return {
+            id: originalProduct.id,
+            name: originalProduct.name || "ClothyFit Product",
+
+            price: price,
+            selling_price: price,
+            mrp: mrp,
+            discount: Number(originalProduct.discount) || 0,
+
+            image: images.length ? getImageUrl(images[0]) : "",
+
+            stock: selectedSize
+                ? selectedStock
+                : Math.max(0, Number(variant.stock) || 0),
+
+            quantity: quantity,
+
+            size: selectedSize,
+            color: variant.color || "Default",
+            color_hex: variant.color_hex || "#654321",
+
+            variant_id: variant.id ?? "",
+
+            sizes: Array.isArray(variant.sizes)
+                ? variant.sizes
+                : [],
+
+            size_stock: variant.size_stock || {},
+
+            images: images
+        };
+    }
+
+    /* UPDATE DATA ATTRIBUTES */
+
+    function updateProductButtonData() {
+        const product = buildCartProduct();
+        const productJSON = JSON.stringify(product);
+
+        addCartButton.dataset.product = productJSON;
+        buyNowButton.dataset.product = productJSON;
+        wishlistButton.dataset.product = productJSON;
+    }
+
+    /* CUSTOMER SIZE GUIDE */
+    function renderCustomerSizeGuide() {
+        if (!sizeGuideHead || !sizeGuideBody) return;
+        const keys = Array.isArray(sizeChartData.measurements) ? sizeChartData.measurements : [];
+        const labels = { chest: "Chest", shoulder: "Shoulder", length: "Length", waist: "Waist", hip: "Hip" };
+        const variant = getCurrentVariant();
+        const availableSizes = Array.isArray(variant.sizes) ? variant.sizes.map(v => String(v).toUpperCase()) : [];
+        sizeGuideHead.innerHTML = `<tr><th scope="col">SIZE</th>${keys.map(key => `<th scope="col">${labels[key] || key} (${sizeChartUnit === "cm" ? "CM" : "IN"})</th>`).join("")}</tr>`;
+        sizeGuideBody.innerHTML = "";
+        ["S", "M", "L", "XL", "XXL"].forEach(size => {
+            const row = document.createElement("tr");
+            const sizeCell = document.createElement("th");
+            sizeCell.scope = "row"; sizeCell.textContent = size; row.appendChild(sizeCell);
+            keys.forEach(key => {
+                const cell = document.createElement("td");
+                const raw = sizeChartData.rows?.[size]?.[key];
+                if (!availableSizes.includes(size) || raw === null || raw === undefined || raw === "") {
+                    cell.textContent = "—";
+                } else {
+                    const value = sizeChartUnit === "inches" ? Number(raw) / 2.54 : Number(raw);
+                    cell.textContent = Number.isFinite(value) ? value.toFixed(1) : "—";
+                }
+                row.appendChild(cell);
+            });
+            sizeGuideBody.appendChild(row);
+        });
+    }
+
+    const openSizeGuideButton = document.getElementById("openSizeGuide");
+    const closeSizeGuideButton = document.getElementById("closeSizeGuide");
+    if (openSizeGuideButton && sizeGuideBackdrop) {
+        openSizeGuideButton.addEventListener("click", () => {
+            renderCustomerSizeGuide();
+            sizeGuideBackdrop.classList.add("is-open");
+            sizeGuideBackdrop.setAttribute("aria-hidden", "false");
+            document.body.style.overflow = "hidden";
+            closeSizeGuideButton?.focus();
+        });
+        const closeGuide = () => {
+            sizeGuideBackdrop.classList.remove("is-open");
+            sizeGuideBackdrop.setAttribute("aria-hidden", "true");
+            document.body.style.overflow = "";
+            openSizeGuideButton.focus();
+        };
+        closeSizeGuideButton?.addEventListener("click", closeGuide);
+        sizeGuideBackdrop.addEventListener("click", event => { if (event.target === sizeGuideBackdrop) closeGuide(); });
+        document.addEventListener("keydown", event => { if (event.key === "Escape" && sizeGuideBackdrop.classList.contains("is-open")) closeGuide(); });
+        sizeGuideBackdrop.querySelectorAll("[data-size-unit]").forEach(button => {
+            button.addEventListener("click", () => {
+                sizeChartUnit = button.dataset.sizeUnit;
+                sizeGuideBackdrop.querySelectorAll("[data-size-unit]").forEach(item => item.setAttribute("aria-pressed", item === button ? "true" : "false"));
+                renderCustomerSizeGuide();
+            });
+        });
+    }
+
+    /* SIZE OPTIONS */
+
+    function renderSizeOptions(variant) {
+        sizeOptions.innerHTML = "";
+        sizeSelect.innerHTML =
+            '<option value="">Choose your size</option>';
+
+        selectedSize = "";
+        selectedStock = 0;
+
+        const sizes = Array.isArray(variant.sizes)
+            ? variant.sizes
+            : [];
+
+        if (!sizes.length) {
+            sizeTitle.style.display = "none";
+            sizeOptions.style.display = "none";
+
+            const stock = Math.max(0, Number(variant.stock) || 0);
+
+            selectedStock = stock;
+
+            quantityInput.min = 1;
+            quantityInput.max = stock;
+            quantityInput.value = stock > 0 ? 1 : 0;
+
+            stockMessage.textContent = stock > 0
+                ? "✓ In stock — " + stock + " pieces available"
+                : "Sorry! This colour is out of stock.";
+
+            stockMessage.classList.toggle("out-stock", stock <= 0);
+
+            updateActionButtons();
+            return;
+        }
+
+        sizeTitle.style.display = "";
+        sizeOptions.style.display = "flex";
+
+        sizes.forEach(function (size) {
+            const stock = getStockForSize(variant, size);
+
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "gf-size-btn";
+            button.dataset.size = size;
+            button.textContent = size;
+            button.disabled = stock <= 0;
+            button.setAttribute("aria-pressed", "false");
+
+            button.addEventListener("click", function () {
+                selectSize(size);
+            });
+
+            sizeOptions.appendChild(button);
+
+            const option = document.createElement("option");
+            option.value = size;
+            option.textContent = size;
+
+            sizeSelect.appendChild(option);
+        });
+
+        quantityInput.min = 1;
+        quantityInput.max = 0;
+        quantityInput.value = 1;
+
+        stockMessage.textContent = "Please select your size.";
+        stockMessage.classList.remove("out-stock");
+
+        updateActionButtons();
+    }
+
+    /* SELECT COLOUR */
+
+    function selectVariant(index) {
+        if (index < 0 || index >= variants.length) return;
+
+        selectedVariantIndex = index;
+
+        const variant = getCurrentVariant();
+
+        selectedColorName.textContent =
+            "Selected: " + (variant.color || "Default");
+
+        colorOptions.querySelectorAll(".gf-color-btn").forEach(
+            function (button, buttonIndex) {
+                const active = buttonIndex === index;
+
+                button.classList.toggle("active", active);
+                button.setAttribute(
+                    "aria-pressed",
+                    active ? "true" : "false"
+                );
+            }
+        );
+
+        renderGallery(variant);
+        renderSizeOptions(variant);
+        if (sizeGuideBackdrop?.classList.contains("is-open")) renderCustomerSizeGuide();
+    }
+
+    /* SELECT SIZE */
+
+    function selectSize(size) {
+        const variant = getCurrentVariant();
+
+        const sizes = Array.isArray(variant.sizes)
+            ? variant.sizes
+            : [];
+
+        if (!sizes.includes(size)) return;
+
+        const stock = getStockForSize(variant, size);
+
+        if (stock <= 0) return;
+
+        selectedSize = size;
+        selectedStock = stock;
+
+        sizeSelect.value = size;
+
+        sizeOptions.querySelectorAll(".gf-size-btn").forEach(
+            function (button) {
+                const active = button.dataset.size === size;
+
+                button.classList.toggle("active", active);
+                button.setAttribute(
+                    "aria-pressed",
+                    active ? "true" : "false"
+                );
+            }
+        );
+
+        quantityInput.min = 1;
+        quantityInput.max = selectedStock;
+        quantityInput.value = 1;
+
+        stockMessage.textContent =
+            "✓ " + selectedStock + " pieces available in size " + size;
+
+        stockMessage.classList.remove("out-stock");
+
+        updateActionButtons();
+    }
+
+    /* QUANTITY */
+
+    function getQuantityLimit() {
+        const max = Number(quantityInput.max);
+        return Number.isFinite(max) ? Math.max(0, max) : 0;
+    }
+
+    function normalizeQuantity() {
+        const max = getQuantityLimit();
+
+        if (max <= 0) {
+            quantityInput.value = 0;
+            updateProductButtonData();
+            return;
+        }
+
+        let quantity = Math.floor(Number(quantityInput.value));
+
+        if (!Number.isFinite(quantity)) quantity = 1;
+
+        quantity = Math.max(1, Math.min(max, quantity));
+
+        quantityInput.value = quantity;
+        updateProductButtonData();
+    }
+
+    minusButton.addEventListener("click", function () {
+        const max = getQuantityLimit();
+        if (max <= 0) return;
+
+        const current = Math.floor(Number(quantityInput.value)) || 1;
+
+        quantityInput.value = Math.max(1, current - 1);
+        updateProductButtonData();
+    });
+
+    plusButton.addEventListener("click", function () {
+        const max = getQuantityLimit();
+        if (max <= 0) return;
+
+        const current = Math.floor(Number(quantityInput.value)) || 1;
+
+        if (current < max) {
+            quantityInput.value = current + 1;
+        }
+
+        updateProductButtonData();
+    });
+
+    quantityInput.addEventListener("change", normalizeQuantity);
+    quantityInput.addEventListener("input", function () {
+        const max = getQuantityLimit();
+
+        if (max > 0) {
+            const current = Number(quantityInput.value);
+
+            if (Number.isFinite(current) && current > max) {
+                quantityInput.value = max;
+            }
+        }
+
+        updateProductButtonData();
+    });
+
+    /* WISHLIST INITIAL STATE */
+
+    function syncWishlistButton() {
+        try {
+            const wishlist = JSON.parse(
+                localStorage.getItem("genfitWishlist") || "[]"
+            );
+
+            const productId = String(originalProduct.id);
+
+            const exists = Array.isArray(wishlist) && wishlist.some(
+                function (item) {
+                    return String(item.id) === productId;
+                }
+            );
+
+            wishlistButton.classList.toggle("is-active", exists);
+            wishlistButton.setAttribute(
+                "aria-pressed",
+                exists ? "true" : "false"
+            );
+
+            wishlistButton.setAttribute(
+                "aria-label",
+                exists ? "Remove from wishlist" : "Add to wishlist"
+            );
+
+            wishlistButton.title = exists
+                ? "Remove from wishlist"
+                : "Add to wishlist";
+
+        } catch (error) {
+            console.warn("ClothyFit wishlist state could not be read.");
+        }
+    }
+
+    window.addEventListener("storage", function (event) {
+        if (event.key === "genfitWishlist") {
+            syncWishlistButton();
+        }
+    });
+
+    /* INITIALIZE */
+
+    renderColorOptions();
+    selectVariant(0);
+    syncWishlistButton();
+
+})();
+</script>
+
+<script src="{{ url_for('static', filename='js/admin-shortcut.js') }}"></script>
+
+</body>
+</html>

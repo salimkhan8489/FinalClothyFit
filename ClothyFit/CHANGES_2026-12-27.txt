@@ -1,0 +1,9 @@
+ClothyFit updates
+
+1. Added jeans waist sizes 28, 30, 32, 34, 36, 38, 40 alongside S, M, L, XL, XXL in backend validation and Add/Edit Product size selectors.
+2. Fixed admin Product Management image paths for uploaded filenames and existing absolute/relative image URLs.
+3. Fixed Stock Management product image paths and added a thumbnail for each colour variant using its own image where available.
+4. Added up to four same-category related products below the customer reviews on the product detail page.
+5. Existing routes, cart/order/payment/review flows, and data files were otherwise left in place.
+
+Security note: .env is intentionally not included in this ZIP because it may contain private credentials. Keep your existing .env file separately and do not upload it to GitHub. .env.example remains included.

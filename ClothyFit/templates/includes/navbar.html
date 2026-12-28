@@ -1,0 +1,147 @@
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/genfit-polish.css') }}">
+<div class="gf-site-header">
+  <div class="gf-topline">ClothyFit — STYLE THAT DEFINES YOU</div>
+
+  <header class="gf-header">
+    <a href="{{ url_for('home') }}" class="gf-logo" aria-label="ClothyFit home">ClothyFit</a>
+
+    <button class="gf-menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="gf-nav" aria-label="Main navigation">
+      <a class="{{ 'active' if request.endpoint == 'home' else '' }}" href="{{ url_for('home') }}">HOME</a>
+
+      <div class="gf-dropdown">
+        <button class="gf-dropdown-trigger {{ 'active' if request.endpoint in ['category','product'] else '' }}"
+                type="button" aria-expanded="false">
+          CATEGORY <span>⌄</span>
+        </button>
+
+        <div class="gf-dropdown-menu">
+          {% for cat in categories|default([]) %}
+            <a href="{{ url_for('category', type=cat) }}">{{ cat }}</a>
+          {% endfor %}
+          <a class="dropdown-all" href="{{ url_for('category') }}">VIEW ALL COLLECTIONS →</a>
+        </div>
+      </div>
+
+      <a href="{{ url_for('home') }}#new-arrivals">NEW ARRIVAL</a>
+      <a class="{{ 'active' if request.endpoint == 'about' else '' }}" href="{{ url_for('about') }}">ABOUT</a>
+      <a href="{{ url_for('home') }}#connect-genfit">CONTACT</a>
+    </nav>
+
+    <div class="gf-header-actions">
+      <form class="gf-search-inline" action="{{ url_for('category') }}" method="GET" role="search">
+        <input type="search" name="q" placeholder="Search products..." aria-label="Search products" autocomplete="off">
+        <button type="submit" aria-label="Submit search">
+          <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+        </button>
+      </form>
+
+      <a class="gf-icon-button" href="{{ url_for('wishlist') }}" aria-label="Wishlist" title="Wishlist">
+        <svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11a4.8 4.8 0 0 1 8.8-2.5 4.8 4.8 0 0 1 8.8 2.5Z"></path></svg>
+      </a>
+
+      <div class="gf-profile">
+        <button class="gf-icon-button gf-profile-toggle" type="button" id="gf-profile-toggle" aria-label="My account" aria-expanded="false">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
+        </button>
+
+        <div class="gf-profile-menu" id="gf-profile-menu">
+          {% if session.get('customer_mobile') %}
+            <div class="gf-profile-menu-heading">
+              <strong>Welcome to ClothyFit!</strong>
+              <span>+91 {{ session.get('customer_mobile') }}</span>
+            </div>
+            <a href="{{ url_for('account') }}">My Profile</a>
+            <a href="{{ url_for('my_orders') }}">My Orders</a>
+            <a href="{{ url_for('wishlist') }}">My Wishlist</a>
+            <div class="gf-profile-menu-footer">
+              <form method="POST" action="{{ url_for('customer_logout') }}">
+                <button type="submit">Logout →</button>
+              </form>
+            </div>
+          {% else %}
+            <div class="gf-profile-menu-heading">
+              <strong>Welcome to ClothyFit</strong>
+              <span>Your style, your account.</span>
+            </div>
+            <a href="{{ url_for('customer_login') }}">Login / Create Account</a>
+            <a href="{{ url_for('wishlist') }}">My Wishlist</a>
+          {% endif %}
+        </div>
+      </div>
+
+      <a class="gf-cart-link" href="{{ url_for('cart') }}" aria-label="Shopping bag">
+        <svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg>
+        <b class="cart-count" id="cart-count">0</b>
+      </a>
+    </div>
+  </header>
+</div>
+
+<script>
+(function () {
+  const header = document.querySelector('.gf-header');
+  if (!header || header.dataset.gfNavReady) return;
+  header.dataset.gfNavReady = '1';
+
+  const menuToggle = header.querySelector('.gf-menu-toggle');
+  const nav = header.querySelector('.gf-nav');
+  const dropdown = header.querySelector('.gf-dropdown');
+  const categoryButton = header.querySelector('.gf-dropdown-trigger');
+  const dropdownMenu = header.querySelector('.gf-dropdown-menu');
+
+  const profile = header.querySelector('#gf-profile-toggle');
+  const profileMenu = header.querySelector('#gf-profile-menu');
+
+  function closeCategory() {
+    dropdown?.classList.remove('is-open');
+    categoryButton?.setAttribute('aria-expanded', 'false');
+  }
+
+  categoryButton?.addEventListener('click', function (event) {
+    event.preventDefault();
+    event.stopPropagation();
+
+    const isOpen = dropdown.classList.toggle('is-open');
+    categoryButton.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  dropdownMenu?.addEventListener('click', function (event) {
+    event.stopPropagation();
+  });
+
+  document.addEventListener('click', function (event) {
+    if (dropdown && !dropdown.contains(event.target)) {
+      closeCategory();
+    }
+
+    if (profileMenu && !event.target.closest('.gf-profile')) {
+      profileMenu.classList.remove('is-open');
+      profile?.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') {
+      closeCategory();
+      profileMenu?.classList.remove('is-open');
+      profile?.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  menuToggle?.addEventListener('click', function () {
+    const isOpen = nav.classList.toggle('is-open');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  profile?.addEventListener('click', function (event) {
+    event.stopPropagation();
+    const isOpen = profileMenu.classList.toggle('is-open');
+    profile.setAttribute('aria-expanded', String(isOpen));
+  });
+})();
+</script>

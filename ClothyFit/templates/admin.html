@@ -1,0 +1,1389 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4B3328">
+<title>ClothyFit | Admin Dashboard</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --sage:#E8DCC8;
+    --mint:#B99B7B;
+    --sage-dark:#B99B7B;
+    --green:#4B3328;
+    --green-dark:#344934;
+    --ivory:#F8F4EC;
+    --white:#fff;
+    --text:#293A2B;
+    --muted:#788477;
+    --border:#E5EAE1;
+    --red:#B42318;
+    --orange:#A15C13;
+    --shadow:0 8px 28px rgba(49,73,48,.06);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--ivory);color:var(--text);min-height:100vh}
+button,input,select{font-family:inherit}
+button{cursor:pointer}
+
+/* SIDEBAR */
+.sidebar{
+    width:260px;height:100vh;position:fixed;inset:0 auto 0 0;
+    background:var(--green);color:white;padding:25px 17px;
+    display:flex;flex-direction:column;z-index:1000;overflow-y:auto;
+}
+.brand{display:flex;align-items:center;gap:12px;padding:0 12px 25px;border-bottom:1px solid #ffffff25}
+.brand-icon{width:43px;height:43px;border-radius:13px;background:var(--mint);color:var(--green);display:grid;place-items:center;font-size:25px;font-weight:800}
+.brand h2{font-family:'Outfit';font-size:24px}
+.brand p{font-size:10px;color:#D2E1CE;letter-spacing:2px;text-transform:uppercase}
+.nav-heading{font-size:10px;letter-spacing:1.7px;color:#B7CBB2;font-weight:700;padding:27px 13px 12px}
+.sidebar-nav{display:flex;flex-direction:column;gap:7px}
+.nav-link{
+    width:100%;display:flex;align-items:center;gap:13px;padding:13px 14px;
+    border:0;border-radius:10px;text-decoration:none;color:#E2EBDD;
+    background:transparent;font-size:14px;font-weight:600;text-align:left;transition:.2s;
+}
+.nav-link:hover,.nav-link.active{background:var(--mint);color:var(--green-dark)}
+.nav-icon{width:23px;text-align:center;font-size:18px}
+.sidebar-bottom{margin-top:auto;padding-top:25px}
+.sidebar-note{background:#ffffff15;border:1px solid #ffffff20;padding:15px;border-radius:12px;margin-bottom:15px}
+.sidebar-note strong{display:block;font-size:13px;margin-bottom:5px}
+.sidebar-note p{color:#D1DFCC;font-size:11px;line-height:1.5}
+.logout{display:flex;justify-content:center;align-items:center;gap:9px;padding:12px;border-radius:9px;background:white;color:var(--green);text-decoration:none;font-weight:700;font-size:13px}
+.logout:hover{background:var(--mint)}
+
+/* MAIN */
+.main{margin-left:260px;min-height:100vh;padding:30px 38px 60px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:25px}
+.topbar h1{font-family:'Outfit';font-size:29px}
+.topbar p{color:var(--muted);font-size:13px;margin-top:4px}
+.admin-profile{display:flex;align-items:center;gap:10px;background:white;padding:9px 15px;border-radius:30px;box-shadow:var(--shadow)}
+.admin-avatar{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:var(--sage);color:var(--green);font-weight:800}
+.admin-profile span{font-size:12px;font-weight:700}
+
+/* SECTIONS */
+.admin-section{display:none}
+.admin-section.active-section{display:block;animation:fadeIn .22s ease}
+@keyframes fadeIn{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.welcome-card{background:linear-gradient(115deg,#4B3328,#728D6D);color:white;border-radius:18px;padding:28px 30px;margin-bottom:25px;position:relative;overflow:hidden}
+.welcome-card:after{content:"GF";position:absolute;right:35px;top:-35px;font-family:'Outfit';font-size:155px;font-weight:800;color:#ffffff12}
+.welcome-card h2{font-family:'Outfit';font-size:25px;margin-bottom:6px}
+.welcome-card p{color:#E2EBDD;font-size:13px}
+.flash{padding:13px 16px;background:#E3F4DF;border:1px solid #C7E5BF;color:#245C24;border-radius:10px;margin-bottom:20px;font-size:13px;font-weight:700}
+.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;margin-bottom:25px}
+.summary-card{background:white;border:1px solid var(--border);padding:21px;border-radius:15px;box-shadow:var(--shadow);transition:.2s}
+.summary-card:hover{transform:translateY(-3px)}
+.summary-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
+.summary-card h3{color:var(--muted);font-size:12px;font-weight:600}
+.summary-icon{width:38px;height:38px;border-radius:11px;background:var(--sage);display:grid;place-items:center;font-size:18px}
+.summary-card p{font-family:'Outfit';font-size:31px;font-weight:800}
+.summary-card small{color:var(--muted);font-size:11px}
+.section-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px;margin-bottom:20px}
+.section-heading h2{font-family:'Outfit';font-size:24px}
+.section-heading p{color:var(--muted);font-size:12px;margin-top:4px}
+.section-number{display:inline-grid;place-items:center;width:30px;height:30px;background:var(--sage);color:var(--green);border-radius:9px;font-size:13px;margin-right:9px}
+.panel{background:white;border:1px solid var(--border);border-radius:15px;padding:23px;box-shadow:var(--shadow);margin-bottom:20px}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:8px;padding:11px 16px;text-decoration:none;font-size:12px;font-weight:700;cursor:pointer;transition:.2s}
+.btn-primary{background:var(--green);color:white}
+.btn-primary:hover{background:var(--green-dark)}
+.btn-light{background:var(--sage);color:var(--green)}
+.btn-danger{background:#FCE8E6;color:var(--red)}
+.btn-danger:hover{background:#F8D3D0}
+.btn-orange{background:#FFF0D9;color:var(--orange)}
+.btn-small{padding:8px 11px}
+
+/* FILTERS */
+.filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.filter-control{padding:11px 13px;border:1px solid var(--border);background:white;border-radius:9px;color:var(--text);font-size:12px;min-width:160px;outline:none}
+.filter-control:focus{border-color:var(--sage-dark)}
+.filter-search{flex:1;min-width:180px}
+.filter-count{font-size:12px;color:var(--muted);margin-left:auto}
+
+/* BANNERS */
+.banner-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.banner-panel h3{font-family:'Outfit';font-size:17px;margin-bottom:6px}
+.banner-panel>p{font-size:12px;color:var(--muted);margin-bottom:16px}
+.banner-preview{width:100%;height:190px;object-fit:cover;border-radius:11px;background:var(--sage);display:block;margin-bottom:17px}
+.banner-form{display:flex;flex-direction:column;gap:11px}
+input[type=file]{width:100%;padding:11px;background:var(--ivory);border:1px solid var(--border);border-radius:8px;font-size:12px;color:var(--text)}
+
+/* CATEGORIES */
+.category-description{color:var(--muted);font-size:12px;margin-bottom:20px}
+.category-add-form{display:flex;flex-wrap:wrap;gap:12px;padding:16px;background:var(--ivory);border:1px dashed var(--sage-dark);border-radius:12px;margin-bottom:22px}
+.category-add-form input[type=text]{flex:1;min-width:190px;padding:12px;border:1px solid var(--border);border-radius:8px;outline:none;font-size:13px}
+.category-add-preview{width:100%;max-width:120px;height:75px;object-fit:cover;border-radius:8px;background:var(--sage)}
+.category-list{display:flex;flex-direction:column;gap:12px}
+.category-item{display:flex;align-items:center;gap:15px;padding:14px;background:#FCFCF9;border:1px solid var(--border);border-radius:11px;flex-wrap:wrap}
+.category-current-image{width:78px;height:78px;border-radius:9px;object-fit:cover;background:var(--sage)}
+.category-edit-form{flex:1;min-width:190px;display:flex;gap:8px}
+.category-edit-form input{flex:1;min-width:0;padding:10px;border:1px solid var(--border);border-radius:7px;font-size:12px}
+.category-image-form{display:flex;align-items:center;gap:8px;flex:1;min-width:220px;flex-wrap:wrap}
+.category-image-form input[type=file]{flex:1;min-width:130px;max-width:190px}
+.category-image-preview{width:48px;height:48px;border-radius:7px;object-fit:cover;background:var(--sage)}
+.category-empty,.empty{padding:35px;text-align:center;color:var(--muted);background:var(--ivory);border-radius:10px}
+
+/* TABLE */
+.table-wrapper{overflow-x:auto;background:white;border:1px solid var(--border);border-radius:13px;box-shadow:var(--shadow)}
+table{width:100%;min-width:850px;border-collapse:collapse}
+th,td{padding:14px 13px;text-align:left;border-bottom:1px solid var(--border);font-size:12px;vertical-align:middle}
+th{background:#F0F4EC;color:var(--green);font-weight:800;white-space:nowrap}
+td{color:var(--text)}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#FCFDF9}
+td img{width:55px;height:55px;object-fit:cover;border-radius:8px;background:var(--sage)}
+.stock-input{width:75px;padding:9px;border:1px solid var(--border);border-radius:7px;font-size:12px}
+.stock-form{display:flex;align-items:center;gap:6px}
+.status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:800;white-space:nowrap}
+.available{background:#E2F4E6;color:#18723B}
+.low-stock{background:#FFF0D9;color:#9A5B00}
+.out-stock{background:#FCE8E6;color:#B42318}
+.product-actions{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.empty h3{color:var(--text);margin-bottom:5px}
+.stock-help{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:15px}
+.hidden-row{display:none!important}
+.footer{text-align:center;color:#899587;font-size:11px;margin-top:35px}
+
+/* VARIANT STOCK */
+.variant-product{background:#fff;border:1px solid var(--border);border-radius:13px;margin-bottom:15px;overflow:hidden}
+.variant-product-header{display:flex;align-items:center;gap:13px;padding:16px;background:#F7F9F4}
+.variant-product-header img{width:58px;height:58px;object-fit:cover;border-radius:9px}
+.variant-product-header h3{font-family:'Outfit';font-size:16px}
+.variant-product-header p{font-size:11px;color:var(--muted);margin-top:4px}
+.variant-list{padding:15px}
+.variant-card{border:1px solid var(--border);border-radius:11px;padding:15px;margin-bottom:12px}
+.variant-card:last-child{margin-bottom:0}
+.variant-heading{display:flex;align-items:center;gap:9px;margin-bottom:13px;flex-wrap:wrap}
+.color-dot{width:17px;height:17px;border-radius:50%;border:1px solid #0002;display:inline-block}
+.variant-heading strong{font-size:13px}.admin-product-thumb{width:64px;height:64px;object-fit:cover;border-radius:8px;display:block;background:#f1eadf}.admin-stock-variant-thumb{width:54px;height:54px;object-fit:cover;border-radius:8px;border:1px solid var(--border);background:#f1eadf}.admin-no-image{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:8px;background:#f1eadf;color:var(--muted);font-size:10px}
+.variant-total{margin-left:auto;font-size:11px;color:var(--muted)}
+.size-stock-grid{display:grid;grid-template-columns:repeat(5,minmax(70px,1fr));gap:10px}
+.size-stock-item{background:var(--ivory);border:1px solid var(--border);border-radius:9px;padding:10px}
+.size-stock-item label{display:block;font-size:11px;font-weight:800;color:var(--green);margin-bottom:7px}
+.size-stock-item input{width:100%;padding:9px 7px;border:1px solid var(--border);border-radius:7px;font-size:12px;outline:none}
+.size-stock-item input:focus{border-color:var(--sage-dark)}
+.variant-save-row{display:flex;justify-content:flex-end;margin-top:12px}
+.no-variants{padding:15px;color:var(--muted);font-size:12px;background:var(--ivory);border-radius:9px}
+
+/* ORDERS */
+.order-status-form{display:flex;align-items:center;gap:7px;min-width:210px}
+.order-status-form select{min-width:125px;padding:9px;border:1px solid var(--border);border-radius:7px;background:white;font-size:11px}
+.payment-label{display:inline-block;padding:5px 9px;border-radius:20px;background:#F0F1F0;color:#485448;font-size:10px;font-weight:800}
+.order-items{max-width:300px;line-height:1.6;color:var(--muted)}
+.order-customer strong{display:block;color:var(--text);margin-bottom:4px}
+.order-customer small{display:block;color:var(--muted);margin-top:4px;line-height:1.45;overflow-wrap:anywhere}
+.order-customer-details{min-width:210px;max-width:270px;white-space:normal}
+.order-address{max-width:260px;white-space:normal}
+.order-product-list{display:grid;gap:9px;min-width:210px}
+.order-product-item{display:flex;align-items:center;gap:9px;padding:7px;border:1px solid var(--border);border-radius:9px;background:#fff}
+.order-product-thumb{width:82px;height:100px;flex:0 0 82px;object-fit:contain;object-position:center;border-radius:8px;background:var(--ivory);border:1px solid var(--border);padding:3px}
+.order-product-placeholder{display:flex;align-items:center;justify-content:center;font-size:9px;text-align:center;color:var(--muted)}
+.order-product-info{min-width:0;display:flex;flex-direction:column;gap:3px}
+.order-product-info strong{font-size:11px;color:var(--text);line-height:1.35}
+.order-product-info small,.order-payment-method{font-size:10px;color:var(--muted);line-height:1.4}
+.order-payment-method{display:block;margin-top:7px}
+.order-total{font-weight:800;white-space:nowrap}
+.order-date{white-space:nowrap;color:var(--muted)}
+.order-status-badge{display:inline-block;padding:5px 9px;border-radius:20px;background:var(--sage);color:var(--green);font-size:10px;font-weight:800;white-space:nowrap}
+.payment-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:12px}
+
+/* RESPONSIVE */
+@media(max-width:1150px){
+    .summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .main{padding:25px}
+}
+@media(max-width:850px){
+    .sidebar{width:100%;height:auto;position:sticky;top:0;padding:12px 14px}
+    .brand{padding:0 5px 12px;border:0}
+    .brand-icon{width:35px;height:35px;font-size:20px}
+    .brand h2{font-size:19px}
+    .brand p{font-size:8px}
+    .nav-heading,.sidebar-bottom{display:none}
+    .sidebar-nav{flex-direction:row;overflow-x:auto;gap:7px;padding-bottom:3px}
+    .nav-link{flex:0 0 auto;width:auto;padding:9px 12px;font-size:11px;gap:7px}
+    .nav-icon{font-size:14px;width:auto}
+    .main{margin-left:0;padding:22px 18px 40px}
+    .topbar{margin-bottom:20px}
+    .banner-grid{grid-template-columns:1fr}
+}
+@media(max-width:550px){
+    .topbar h1{font-size:23px}
+    .admin-profile{padding:6px}
+    .admin-profile span{display:none}
+    .welcome-card{padding:23px 19px}
+    .welcome-card h2{font-size:21px}
+    .summary{gap:10px}
+    .summary-card{padding:15px}
+    .summary-card p{font-size:25px}
+    .summary-card h3{font-size:10px}
+    .panel{padding:16px}
+    .section-heading h2{font-size:20px}
+    .category-item{align-items:flex-start}
+    .category-edit-form,.category-image-form{flex-basis:100%;min-width:100%}
+    .category-image-form{flex-direction:column;align-items:stretch}
+    .category-image-form input[type=file]{max-width:100%}
+    .category-image-preview{width:100%;height:120px}
+    .category-add-form{flex-direction:column}
+    .category-add-form input,.category-add-form button{width:100%}
+    .category-add-preview{max-width:100%;height:130px}
+    .filter-control,.filter-search{width:100%;min-width:100%}
+    .filter-count{margin-left:0}
+    .size-stock-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .variant-total{margin-left:0}
+    .order-status-form{flex-wrap:wrap}
+}
+
+.gf-feature-table{min-width:900px}.gf-feature-table .admin-product-thumb{width:76px;height:76px;object-fit:cover;border-radius:9px}.gf-feature-table td{vertical-align:middle}.feature-category{display:block;color:var(--muted);font-size:11px;margin-top:4px}.feature-actions{display:flex;flex-wrap:wrap;gap:7px}.feature-actions form{margin:0}.btn-secondary{background:#E8DCC8;color:#4B3328;border:1px solid #D7C4A8}.stock-filter-row{display:grid;grid-template-columns:minmax(220px,1fr) minmax(180px,260px) auto;gap:10px;align-items:center}.stock-filter-row .filter-control{width:100%;min-width:0}@media(max-width:700px){.stock-filter-row{grid-template-columns:1fr}.feature-actions{min-width:190px}}
+.gf-admin-content-panel{margin-bottom:18px}.gf-admin-content-panel h3{font-size:18px;margin-bottom:6px}.gf-admin-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:16px}.gf-admin-form-grid label{display:flex;flex-direction:column;gap:7px;font-size:12px;font-weight:700;color:var(--text)}.gf-admin-form-grid input,.gf-admin-form-grid select,.gf-admin-form-grid textarea{width:100%;padding:11px;border:1px solid var(--border);border-radius:8px;background:#fff;font:inherit;font-size:13px}.gf-full-field{grid-column:1/-1}.gf-admin-slide-list{display:grid;gap:10px;margin-top:18px}.gf-admin-slide-item{display:flex;align-items:center;gap:13px;padding:11px;border:1px solid var(--border);border-radius:10px}.gf-admin-slide-item img{width:110px;height:70px;object-fit:cover;border-radius:7px}.gf-admin-slide-item div{flex:1;min-width:0}.gf-admin-slide-item small{display:block;color:var(--muted);margin-top:3px}.gf-admin-table-wrap{overflow-x:auto}.gf-admin-table{width:100%;border-collapse:collapse;font-size:13px}.gf-admin-table th,.gf-admin-table td{text-align:left;padding:12px;border-bottom:1px solid var(--border)}.gf-status-on{color:#18794e;font-weight:700}.gf-status-off{color:#777}.gf-admin-review-item{margin-top:12px}.gf-admin-review-item>form:last-child{margin-top:10px}.gf-admin-video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:16px}.gf-admin-video-item video{width:100%;max-height:210px;border-radius:8px;background:#111}.gf-admin-video-item strong,.gf-admin-video-item small{display:block;margin:8px 0}.gf-admin-video-item small{color:var(--muted);overflow-wrap:anywhere}
+@media(max-width:700px){.gf-admin-form-grid{grid-template-columns:1fr}.gf-full-field{grid-column:auto}.gf-admin-slide-item{align-items:flex-start;flex-wrap:wrap}.gf-admin-slide-item img{width:100%;height:150px}.gf-admin-table{min-width:560px}}
+
+
+/* Responsive admin order controls */
+.order-status-form {display:flex;flex-direction:column;gap:7px;min-width:150px}
+.order-status-form input,.order-status-form select {width:100%;min-width:0;max-width:220px;padding:8px;border:1px solid #ddd;border-radius:7px;font-size:11px}
+.table-wrapper {overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:900px){.sidebar{width:210px}.main{margin-left:210px;padding:22px 18px}}
+@media(max-width:680px){.sidebar{width:100%;height:auto;position:relative;inset:auto;padding:12px}.sidebar-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar-bottom{margin-top:12px}.main{margin-left:0;padding:18px 12px 40px}.topbar{align-items:flex-start;flex-direction:column}.topbar h1{font-size:23px}.table-wrapper table{min-width:900px}}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="brand">
+        <div class="brand-icon">G</div>
+        <div>
+            <h2>GenFit.</h2>
+            <p>Admin Panel</p>
+        </div>
+    </div>
+
+    <div class="nav-heading">MAIN MENU</div>
+
+    <nav class="sidebar-nav">
+        <button type="button" class="nav-link active" data-target="dashboard">
+            <span class="nav-icon">⌂</span> Dashboard
+        </button>
+        <button type="button" class="nav-link" data-target="banners">
+            <span class="nav-icon">▧</span> Home Banners
+        </button>
+        <button type="button" class="nav-link" data-target="best-sellers"><span class="nav-icon">★</span> Best Sellers</button>
+        <button type="button" class="nav-link" data-target="reviews"><span class="nav-icon">☆</span> Reviews</button>
+        <button type="button" class="nav-link" data-target="videos"><span class="nav-icon">▶</span> Product Videos</button>
+        <button type="button" class="nav-link" data-target="categories">
+            <span class="nav-icon">▦</span> Categories
+        </button>
+        <button type="button" class="nav-link" data-target="products">
+            <span class="nav-icon">♧</span> Products
+        </button>
+        <button type="button" class="nav-link" data-target="stock">
+            <span class="nav-icon">▤</span> Stock
+        </button>
+        <button type="button" class="nav-link" data-target="orders">
+            <span class="nav-icon">▣</span> Orders
+        </button>
+        <button type="button" class="nav-link" data-target="monthly-report">
+            <span class="nav-icon">▤</span> Monthly Reports
+        </button>
+        <a href="{{ url_for('business_return_login') }}" class="nav-link" style="margin-top:8px;background:#B99B7B;color:#344934">
+            <span class="nav-icon">▣</span> Business Return 🔒
+        </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <div class="sidebar-note">
+            <strong>ClothyFit Store</strong>
+            <p>Manage your online store from one place.</p>
+        </div>
+        <form method="POST" action="{{ url_for('admin_logout') }}" style="margin:0">
+            <button type="submit" class="logout" style="width:100%;border:0;cursor:pointer">↪ Logout</button>
+        </form>
+    </div>
+</aside>
+
+
+<main class="main">
+
+    <div class="topbar">
+        <div>
+            <h1 id="page-title">Dashboard</h1>
+            <p id="page-description">Welcome back! Here's your store overview.</p>
+        </div>
+        <div class="admin-profile">
+            <a href="{{ url_for('business_center') }}" class="btn btn-primary" style="text-decoration:none;margin-right:12px">Business Center</a>
+            <div class="admin-avatar">A</div>
+            <span>Administrator</span>
+        </div>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="flash">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+
+    <!-- DASHBOARD -->
+    <section class="admin-section active-section" id="dashboard">
+
+        <div class="welcome-card">
+            <h2>Welcome to ClothyFit Admin 👋</h2>
+            <p>Manage your products, orders, categories, stock and website banners easily.</p>
+            <a class="btn btn-light" href="{{ url_for('admin_export_customers') }}" style="margin-top:16px;display:inline-flex">↓ Export customer data to Excel</a>
+        </div>
+
+        <div class="summary">
+
+            <div class="summary-card">
+                <div class="summary-top"><h3>Total Revenue</h3><div class="summary-icon">₹</div></div>
+                <p>₹{{ '%.2f'|format(total_revenue|default(0)) }}</p>
+                <small>Non-cancelled orders</small>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-top"><h3>Total Customers</h3><div class="summary-icon">♙</div></div>
+                <p>{{ total_customers|default(0) }}</p>
+                <small>Registered customer profiles</small>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-top">
+                    <h3>Total Products</h3>
+                    <div class="summary-icon">▦</div>
+                </div>
+                <p>{{ total_products|default(0) }}</p>
+                <small>Products in your store</small>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-top">
+                    <h3>Available Products</h3>
+                    <div class="summary-icon">✓</div>
+                </div>
+                <p>{{ available_products|default(0) }}</p>
+                <small>Currently in stock</small>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-top">
+                    <h3>Low Stock Products</h3>
+                    <div class="summary-icon">⚠</div>
+                </div>
+                <p>{{ low_stock_products|default(0) }}</p>
+                <small>Needs stock attention</small>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-top">
+                    <h3>Out of Stock</h3>
+                    <div class="summary-icon">×</div>
+                </div>
+                <p>{{ out_of_stock_products|default(0) }}</p>
+                <small>Currently unavailable</small>
+            </div>
+
+        </div>
+
+        <div class="summary">
+
+            <div class="summary-card">
+                <div class="summary-top"><h3>Revenue Collected</h3><div class="summary-icon">₹</div></div>
+                <p>₹{{ '%.2f'|format(total_revenue|default(0)) }}</p>
+                <small>Delivered or paid orders</small>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-top"><h3>Total Customers</h3><div class="summary-icon">♙</div></div>
+                <p>{{ total_customers|default(0) }}</p>
+                <small>Registered customer profiles</small>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-top">
+                    <h3>Total Orders</h3>
+                    <div class="summary-icon">▣</div>
+                </div>
+                <p>{{ total_orders|default(0) }}</p>
+                <small>Orders received</small>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-top">
+                    <h3>Pending Orders</h3>
+                    <div class="summary-icon">◷</div>
+                </div>
+                <p>{{ pending_orders|default(0) }}</p>
+                <small>Not yet completed</small>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-top">
+                    <h3>Completed Orders</h3>
+                    <div class="summary-icon">✓</div>
+                </div>
+                <p>{{ completed_orders|default(0) }}</p>
+                <small>Successfully delivered</small>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-top">
+                    <h3>Categories</h3>
+                    <div class="summary-icon">▤</div>
+                </div>
+                <p>{{ categories|length }}</p>
+                <small>Active store categories</small>
+            </div>
+
+        </div>
+
+        <div class="panel">
+            <h3 style="font-family:Outfit;margin-bottom:8px;">Quick Store Management</h3>
+            <p class="stock-help">Choose a section from the sidebar to manage your store. You can manage products, categories, banners, stock and orders separately.</p>
+            <a href="{{ url_for('admin_add_product', section='products') }}" class="btn btn-primary">+ Add New Product</a>
+        </div>
+
+    </section>
+
+
+    <!-- BANNERS -->
+    <section class="admin-section" id="banners">
+
+        <div class="section-heading">
+            <div>
+                <h2><span class="section-number">01</span>Home Banner Management</h2>
+                <p>Manage the images displayed on your website.</p>
+            </div>
+        </div>
+
+        <div class="panel gf-admin-content-panel">
+            <h3>Hero Slider (maximum 6 banners)</h3>
+            <p class="stock-help">Upload one banner image per slide. The same image automatically adapts to desktop, laptop, tablet and mobile. Recommended image: 1920 × 900 px or wider landscape, JPG, PNG or WEBP (maximum 100 MB per image). Slides change automatically every 5 seconds with a smooth zoom animation.</p>
+            <form class="gf-admin-form-grid" action="{{ url_for('admin_add_hero_slide') }}" method="POST" enctype="multipart/form-data">
+                <label>Banner image (required) * <input type="file" name="slide_image" accept=".jpg,.jpeg,.png,.webp" required></label>
+                <label>Heading <input type="text" name="heading" maxlength="120" placeholder="WEAR YOUR OWN STYLE."></label>
+                <label>Description <input type="text" name="description" maxlength="300" placeholder="Describe this collection"></label>
+                <label>Button text <input type="text" name="button_text" maxlength="40" value="SHOP NOW"></label>
+                <label>Open product (optional) <select name="product_id"><option value="">Shop all products</option>{% for p in products %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}</select></label>
+                <button class="btn btn-primary" type="submit" {% if hero_slides|length >= 6 %}disabled{% endif %}>＋ Add banner slide</button>
+            </form>
+            <div class="gf-admin-slide-list">
+                {% for slide in hero_slides %}
+                <div class="gf-admin-slide-item gf-admin-slide-edit-item">
+                    <img src="{{ url_for('static', filename='uploads/' + slide.image) }}" alt="Banner preview">
+                    <form class="gf-admin-slide-edit-form" method="POST" enctype="multipart/form-data" action="{{ url_for('admin_update_hero_slide', slide_id=slide.id) }}">
+                        <label>Replace banner image (optional)<input type="file" name="slide_image" accept=".jpg,.jpeg,.png,.webp"></label>
+                        <label>Heading<input type="text" name="heading" maxlength="120" value="{{ slide.heading }}"></label>
+                        <label>Description<input type="text" name="description" maxlength="300" value="{{ slide.description }}"></label>
+                        <label>Button text<input type="text" name="button_text" maxlength="40" value="{{ slide.button_text }}"></label>
+                        <label>Open product<select name="product_id"><option value="">Shop all products</option>{% for p in products %}<option value="{{ p.id }}" {% if slide.product_id|string == p.id|string %}selected{% endif %}>{{ p.name }}</option>{% endfor %}</select></label>
+                        <button class="btn btn-primary" type="submit">Save slide changes</button>
+                    </form>
+                    <form method="POST" action="{{ url_for('admin_delete_hero_slide', slide_id=slide.id) }}" onsubmit="return confirm('Delete this banner?')"><button class="btn btn-danger" type="submit">Delete</button></form>
+                </div>
+                {% else %}<p>No slider banners yet. Upload your first banner above.</p>{% endfor %}
+            </div>
+        </div>
+
+        <div class="banner-grid">
+
+            <div class="panel banner-panel">
+                <h3>Homepage Hero Banner</h3>
+                <p>Main advertisement image displayed at the top of your homepage.</p>
+
+                <img class="banner-preview"
+                     src="{{ url_for('static', filename='uploads/' + banner_image) }}"
+                     alt="Current hero banner">
+
+                <form class="banner-form" action="{{ url_for('update_banner') }}" method="POST" enctype="multipart/form-data">
+                    <input type="file" name="banner" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required>
+                    <button type="submit" class="btn btn-primary">↑ Upload Hero Banner</button>
+                </form>
+            </div>
+
+            <div class="panel banner-panel">
+                <h3>Brand Section Banner</h3>
+                <p>Image displayed in the brand section of your homepage.</p>
+
+                {% if brand_banner_image %}
+                    <img class="banner-preview" src="{{ url_for('static', filename='uploads/' + brand_banner_image) }}" alt="Current brand banner">
+                {% else %}
+                    <img class="banner-preview" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=1200" alt="Default brand banner">
+                {% endif %}
+
+                <form class="banner-form" action="{{ url_for('update_brand_banner') }}" method="POST" enctype="multipart/form-data">
+                    <input type="file" name="brand_banner" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required>
+                    <button type="submit" class="btn btn-primary">↑ Upload Brand Banner</button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- BEST SELLERS / NEW ARRIVALS -->
+    <section class="admin-section" id="best-sellers">
+        <div class="section-heading"><div><h2>★ Best Sellers & New Arrivals</h2><p>Product images and independent homepage feature controls. A product can belong to both sections.</p></div></div>
+        <div class="panel"><div class="gf-admin-table-wrap"><table class="gf-admin-table gf-feature-table"><thead><tr><th>Image</th><th>Product</th><th>Price</th><th>Current status</th><th>Actions</th></tr></thead><tbody>
+        {% for product in products %}
+        {% set product_image = product.image or ((product.images or [])|first) %}
+        <tr>
+            <td>{% if product_image %}<img class="admin-product-thumb" src="{% if product_image.startswith('http://') or product_image.startswith('https://') or product_image.startswith('/') %}{{ product_image }}{% elif product_image.startswith('static/') %}/{{ product_image }}{% elif product_image.startswith('uploads/') %}/static/{{ product_image }}{% else %}{{ url_for('static', filename='uploads/' + product_image) }}{% endif %}" alt="{{ product.name }}" loading="lazy">{% else %}<div class="admin-no-image">No image</div>{% endif %}</td>
+            <td><strong>{{ product.name }}</strong><small class="feature-category">{{ product.category|default('-',true) }}</small></td>
+            <td>₹{{ product.price }}</td>
+            <td>{% if product.is_best_seller %}<span class="gf-status-on">Best Seller</span>{% endif %}{% if product.is_new_arrival %}<span class="gf-status-on">New Arrival</span>{% endif %}{% if not product.is_best_seller and not product.is_new_arrival %}<span class="gf-status-off">Regular</span>{% endif %}</td>
+            <td><div class="feature-actions">
+                <form method="POST" action="{{ url_for('admin_toggle_best_seller', product_id=product.id) }}"><input type="hidden" name="is_best_seller" value="{% if product.is_best_seller %}0{% else %}1{% endif %}"><button class="btn {% if product.is_best_seller %}btn-danger{% else %}btn-primary{% endif %}" type="submit">{% if product.is_best_seller %}Remove Best Seller{% else %}Mark Best Seller{% endif %}</button></form>
+                <form method="POST" action="{{ url_for('admin_toggle_new_arrival', product_id=product.id) }}"><input type="hidden" name="is_new_arrival" value="{% if product.is_new_arrival %}0{% else %}1{% endif %}"><button class="btn {% if product.is_new_arrival %}btn-danger{% else %}btn-secondary{% endif %}" type="submit">{% if product.is_new_arrival %}Remove New Arrival{% else %}Mark New Arrival{% endif %}</button></form>
+            </div></td>
+        </tr>
+        {% else %}<tr><td colspan="5">No products found.</td></tr>{% endfor %}
+        </tbody></table></div></div>
+    </section>
+
+    <!-- CUSTOMER REVIEWS -->
+    <section class="admin-section" id="reviews">
+        <div class="section-heading"><div><h2>☆ Customer Reviews</h2><p>Review customer submissions, approve them for publishing, edit or delete reviews.</p></div></div>
+        <div class="panel"><form class="gf-admin-form-grid" method="POST" action="{{ url_for('admin_add_review') }}"><label>Customer name<input name="customer_name" maxlength="80" required></label><label>Rating<select name="rating"><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select></label><label class="gf-full-field">Review<textarea name="review_text" maxlength="600" rows="3" required></textarea></label><button class="btn btn-primary" type="submit">＋ Add review</button></form></div>
+        {% for review in reviews %}<div class="panel gf-admin-review-item"><p><strong>{{ review.product_name or 'ClothyFit community review' }}</strong> · {% if review.active %}<span class="gf-status-on">Published</span>{% else %}<span class="gf-status-off">Pending approval</span>{% endif %}</p>{% if not review.active %}<form method="POST" action="{{ url_for('admin_approve_review', review_id=review.id) }}"><button class="btn btn-primary" type="submit">Approve & publish</button></form>{% endif %}<form class="gf-admin-form-grid" method="POST" action="{{ url_for('admin_update_review', review_id=review.id) }}"><label>Customer name<input name="customer_name" value="{{ review.customer_name }}" required></label><label>Rating<select name="rating">{% for n in range(5,0,-1) %}<option value="{{ n }}" {% if review.rating|int == n %}selected{% endif %}>{{ n }} stars</option>{% endfor %}</select></label><label class="gf-full-field">Review<textarea name="review_text" rows="2" required>{{ review.review_text }}</textarea></label><button class="btn btn-primary" type="submit">Save changes</button></form><form method="POST" action="{{ url_for('admin_delete_review', review_id=review.id) }}" onsubmit="return confirm('Delete this review?')"><button class="btn btn-danger" type="submit">Delete review</button></form></div>{% else %}<div class="panel">No customer reviews added yet.</div>{% endfor %}
+    </section>
+
+    <!-- PRODUCT VIDEOS -->
+    <section class="admin-section" id="videos">
+        <div class="section-heading"><div><h2>▶ Product Videos</h2><p>Upload MP4 or WebM videos and connect each video to a product.</p></div></div>
+        <div class="panel"><form class="gf-admin-form-grid" method="POST" action="{{ url_for('admin_add_video') }}" enctype="multipart/form-data"><label>Choose product<select name="product_id" required><option value="">Select product</option>{% for p in products %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}</select></label><label>Video file (MP4 / WebM)<input type="file" name="video_file" accept="video/mp4,video/webm,.mp4,.webm" required></label><p class="stock-help gf-full-field">Maximum upload size: 500 MB per video (MP4 / WebM). Large uploads also require your hosting provider / reverse proxy to allow at least 650 MB request bodies.</p><button class="btn btn-primary" type="submit">↑ Upload product video</button></form></div>
+        <div class="gf-admin-video-grid">{% for video in videos %}<div class="panel gf-admin-video-item"><video controls preload="metadata"><source src="{{ url_for('static', filename='uploads/videos/' + video.filename) }}"></video><strong>{{ video.product_name }}</strong><small>{{ video.filename }}</small><form method="POST" action="{{ url_for('admin_delete_video', video_id=video.id) }}" onsubmit="return confirm('Delete this video?')"><button class="btn btn-danger" type="submit">Delete video</button></form></div>{% else %}<div class="panel">No product videos uploaded yet.</div>{% endfor %}</div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="admin-section" id="categories">
+
+        <div class="section-heading">
+            <div>
+                <h2><span class="section-number">02</span>Category Management</h2>
+                <p>Add, rename, delete and update category images.</p>
+            </div>
+        </div>
+
+        <div class="panel">
+            <p class="category-description">Create new categories and manage the images displayed in Shop by Category.</p>
+
+            <form class="category-add-form" action="{{ url_for('admin_add_category') }}" method="POST" enctype="multipart/form-data">
+
+                <input type="text" name="category_name" placeholder="Enter new category name" maxlength="100" required>
+
+                <input type="file" name="category_image" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" onchange="previewCategoryImage(this,'new-category-preview')" required>
+
+                <img id="new-category-preview" class="category-add-preview" src="https://placehold.co/400x300/E3EBDD/465B45?text=Preview" alt="Category preview">
+
+                <button type="submit" class="btn btn-primary">+ Add Category</button>
+            </form>
+
+            <div class="category-list">
+
+                {% if categories %}
+                    {% for category in categories %}
+                        <div class="category-item">
+
+                            <img class="category-current-image"
+                                 src="{% if category_images.get(category) %}{{ url_for('static', filename='uploads/' + category_images.get(category)) }}{% else %}https://placehold.co/300x300/E3EBDD/465B45?text=No+Image{% endif %}"
+                                 alt="{{ category }}">
+
+                            <form class="category-edit-form" action="{{ url_for('admin_edit_category', category_index=loop.index0) }}" method="POST">
+                                <input type="text" name="new_name" value="{{ category }}" maxlength="100" required>
+                                <button type="submit" class="btn btn-light">Save</button>
+                            </form>
+
+                            <form class="category-image-form" action="{{ url_for('admin_update_category_image', category_index=loop.index0) }}" method="POST" enctype="multipart/form-data">
+
+                                <input type="file" name="category_image" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" onchange="previewCategoryImage(this,'category-preview-{{ loop.index0 }}')" required>
+
+                                <img class="category-image-preview"
+                                     id="category-preview-{{ loop.index0 }}"
+                                     src="{% if category_images.get(category) %}{{ url_for('static', filename='uploads/' + category_images.get(category)) }}{% else %}https://placehold.co/300x300/E3EBDD/465B45?text=Preview{% endif %}"
+                                     alt="{{ category }} preview">
+
+                                <button type="submit" class="btn btn-primary">Update Image</button>
+                            </form>
+
+                            <div>
+                                <form action="{{ url_for('admin_delete_category', category_index=loop.index0) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this category? Categories containing products cannot be deleted.');">
+                                    <button type="submit" class="btn btn-danger">Delete</button>
+                                </form>
+                            </div>
+
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="category-empty">No categories available. Add your first category above.</div>
+                {% endif %}
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- PRODUCTS -->
+    <section class="admin-section" id="products">
+
+        <div class="section-heading">
+            <div>
+                <h2><span class="section-number">03</span>Product Management</h2>
+                <p>Search products and filter by category or stock status.</p>
+            </div>
+            <a href="{{ url_for('admin_add_product', section='products') }}" class="btn btn-primary">+ Add New Product</a>
+        </div>
+
+        <div class="panel">
+            <div class="filters">
+                <input type="search" id="productSearch" class="filter-control filter-search" placeholder="Search product name...">
+
+                <select id="productCategoryFilter" class="filter-control">
+                    <option value="">All Categories</option>
+                    {% for category in categories %}
+                        <option value="{{ category|lower }}">{{ category }}</option>
+                    {% endfor %}
+                </select>
+
+                <select id="productStockFilter" class="filter-control">
+                    <option value="">All Stock Status</option>
+                    <option value="available">Available</option>
+                    <option value="low">Low Stock</option>
+                    <option value="out">Out of Stock</option>
+                </select>
+
+                <span class="filter-count" id="productFilterCount"></span>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            {% if products %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Product Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="productTableBody">
+                        {% for product in products %}
+                            <tr class="product-row"
+                                data-name="{{ product.name|default('',true)|lower }}"
+                                data-category="{{ product.category|default('',true)|lower }}"
+                                data-stock="{% if product.stock|int == 0 %}out{% elif product.stock|int <= 5 %}low{% else %}available{% endif %}">
+
+                                <td>
+                                    {% set product_image = product.image or ((product.images or [])|first) %}
+                                    {% if product_image %}
+                                        <img class="admin-product-thumb" src="{% if product_image.startswith('http://') or product_image.startswith('https://') or product_image.startswith('/') %}{{ product_image }}{% elif product_image.startswith('static/') %}/{{ product_image }}{% elif product_image.startswith('uploads/') %}/static/{{ product_image }}{% else %}{{ url_for('static', filename='uploads/' + product_image) }}{% endif %}" alt="{{ product.name }}" loading="lazy">
+                                    {% else %}
+                                        <span class="admin-no-image">No Image</span>
+                                    {% endif %}
+                                </td>
+
+                                <td><strong>{{ product.name }}</strong></td>
+                                <td>{{ product.category|default('-',true) }}</td>
+                                <td>₹{{ product.price }}</td>
+                                <td>{{ product.stock }}</td>
+
+                                <td>
+                                    {% if product.stock|int == 0 %}
+                                        <span class="status out-stock">Out of Stock</span>
+                                    {% elif product.stock|int <= 5 %}
+                                        <span class="status low-stock">Low Stock</span>
+                                    {% else %}
+                                        <span class="status available">Available</span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    <div class="product-actions">
+                                        <a href="{{ url_for('admin_edit_product', product_id=product.id, section='products') }}" class="btn btn-light">Edit Product</a>
+
+                                        <form action="{{ url_for('admin_delete_product', product_id=product.id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this product?');">
+                                            <button type="submit" class="btn btn-danger">Delete</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+                <div class="empty" id="noProductResults" style="display:none">
+                    <h3>No matching products</h3>
+                    <p>Try changing your search or filters.</p>
+                </div>
+
+            {% else %}
+                <div class="empty">
+                    <h3>No Products Available</h3>
+                    <p>Click Add New Product to add your first product.</p>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+
+    <!-- STOCK MANAGEMENT -->
+    <section class="admin-section" id="stock">
+
+        <div class="section-heading">
+            <div>
+                <h2><span class="section-number">04</span>Stock Management</h2>
+                <p>Update stock separately for every colour and size.</p>
+            </div>
+        </div>
+
+        <div class="summary">
+            <div class="summary-card">
+                <div class="summary-top"><h3>Available</h3><div class="summary-icon">✓</div></div>
+                <p>{{ available_products|default(0) }}</p>
+                <small>More than 5 units</small>
+            </div>
+            <div class="summary-card">
+                <div class="summary-top"><h3>Low Stock</h3><div class="summary-icon">⚠</div></div>
+                <p>{{ low_stock_products|default(0) }}</p>
+                <small>5 units or fewer</small>
+            </div>
+            <div class="summary-card">
+                <div class="summary-top"><h3>Out of Stock</h3><div class="summary-icon">×</div></div>
+                <p>{{ out_of_stock_products|default(0) }}</p>
+                <small>Zero units</small>
+            </div>
+        </div>
+
+        <div class="panel">
+            <p class="stock-help">
+                Select the stock quantity for each size under each colour. Press Update Stock to save that colour's size quantity.
+                <br>Available: more than 5 units · Low Stock: 1–5 units · Out of Stock: 0 units.
+            </p>
+
+            <div class="filters stock-filter-row">
+                <input type="search" id="variantStockSearch" class="filter-control filter-search" placeholder="Search product...">
+                <select id="variantStockCategoryFilter" class="filter-control" aria-label="Filter stock by category">
+                    <option value="">All Categories</option>
+                    {% for category in categories %}<option value="{{ category|lower }}">{{ category }}</option>{% endfor %}
+                </select>
+                <span class="filter-count" id="variantStockCount"></span>
+            </div>
+        </div>
+
+        <div id="variantStockContainer">
+
+            {% if products %}
+                {% for product in products %}
+
+                    <div class="variant-product variant-stock-product"
+                         data-name="{{ product.name|default('',true)|lower }}"
+                         data-category="{{ product.category|default('',true)|lower }}">
+
+                        <div class="variant-product-header">
+                            {% set product_image = product.image or ((product.images or [])|first) %}
+                            {% if product_image %}
+                                <img src="{% if product_image.startswith('http://') or product_image.startswith('https://') or product_image.startswith('/') %}{{ product_image }}{% elif product_image.startswith('static/') %}/{{ product_image }}{% elif product_image.startswith('uploads/') %}/static/{{ product_image }}{% else %}{{ url_for('static', filename='uploads/' + product_image) }}{% endif %}" alt="{{ product.name }}" loading="lazy">
+                            {% else %}
+                                <div class="admin-no-image">No image</div>
+                            {% endif %}
+                            <div>
+                                <h3>{{ product.name }}</h3>
+                                <p>{{ product.category|default('-',true) }} · Total stock: {{ product.stock|default(0) }}</p>
+                            </div>
+                        </div>
+
+                        <div class="variant-list">
+
+                            {% if product.variants %}
+                                {% for variant in product.variants %}
+
+                                    <div class="variant-card">
+
+                                        <div class="variant-heading">
+                                            {% set variant_image = variant.image or ((variant.images or [])|first) or product_image %}
+                                            {% if variant_image %}
+                                                <img class="admin-stock-variant-thumb" src="{% if variant_image.startswith('http://') or variant_image.startswith('https://') or variant_image.startswith('/') %}{{ variant_image }}{% elif variant_image.startswith('static/') %}/{{ variant_image }}{% elif variant_image.startswith('uploads/') %}/static/{{ variant_image }}{% else %}{{ url_for('static', filename='uploads/' + variant_image) }}{% endif %}" alt="{{ variant.color }}" loading="lazy">
+                                            {% endif %}
+                                            <span class="color-dot"
+                                                  style="background:{{ variant.color_hex|default('#B99B7B',true) }}"></span>
+
+                                            <strong>{{ variant.color|default('Default Colour',true) }}</strong>
+
+                                            <span class="variant-total">
+                                                Variant stock: {{ variant.stock|default(0) }}
+                                            </span>
+                                        </div>
+
+                                        {% if variant.sizes %}
+                                            <form action="{{ url_for('update_variant_stock') }}" method="POST">
+
+                                                <input type="hidden" name="product_id" value="{{ product.id }}">
+                                                <input type="hidden" name="variant_id" value="{{ variant.id }}">
+
+                                                <div class="size-stock-grid">
+                                                    {% for size in variant.sizes %}
+                                                        <div class="size-stock-item">
+                                                            <label>{{ size }}</label>
+                                                            <input type="number"
+                                                                   name="stock_{{ size }}"
+                                                                   min="0"
+                                                                   value="{{ variant.size_stock.get(size, 0) }}"
+                                                                   required>
+                                                        </div>
+                                                    {% endfor %}
+                                                </div>
+
+                                                <div class="variant-save-row">
+                                                    <button type="submit" class="btn btn-primary btn-small">
+                                                        Update {{ variant.color|default('Colour',true) }} Stock
+                                                    </button>
+                                                </div>
+
+                                            </form>
+                                        {% else %}
+                                            <div class="no-variants">No sizes configured for this colour.</div>
+                                        {% endif %}
+
+                                    </div>
+
+                                {% endfor %}
+                            {% else %}
+                                <div class="no-variants">
+                                    This product does not have colour variants. Use Edit Product to manage its sizes and stock.
+                                </div>
+                            {% endif %}
+
+                        </div>
+                    </div>
+
+                {% endfor %}
+
+                <div class="empty" id="noVariantStockResults" style="display:none">
+                    <h3>No matching products</h3>
+                    <p>Try another product name.</p>
+                </div>
+
+            {% else %}
+                <div class="empty">
+                    <h3>No Products Available</h3>
+                    <p>Add products to manage their stock.</p>
+                </div>
+            {% endif %}
+
+        </div>
+
+        <div class="panel" style="margin-top:22px;">
+            <h3 style="font-family:Outfit;margin-bottom:8px;">Legacy Total Stock Update</h3>
+            <p class="stock-help">
+                For older products without colour variants, you can still update total stock using the existing stock update option.
+            </p>
+
+            {% if products %}
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Current Total Stock</th>
+                                <th>New Total Stock</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for product in products %}
+                                <tr>
+                                    <td><strong>{{ product.name }}</strong></td>
+                                    <td>{{ product.stock }}</td>
+                                    <td>
+                                        <form class="stock-form" action="{{ url_for('update_stock') }}" method="POST">
+                                            <input type="hidden" name="product_id" value="{{ product.id }}">
+                                            <input type="number" name="stock" min="0" value="{{ product.stock }}" class="stock-input" required>
+                                            <button type="submit" class="btn btn-primary btn-small">Update</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="empty">No products available.</div>
+            {% endif %}
+        </div>
+
+    </section>
+
+
+    <!-- MONTHLY SALES REPORT -->
+    <section class="admin-section" id="monthly-report">
+        <div class="section-heading">
+            <div>
+                <h2><span class="section-number">06</span>Monthly Sales Report</h2>
+                <p>Choose any month and download its order report whenever you need it.</p>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3 style="font-family:Outfit;margin-bottom:8px;">Download Monthly Excel</h3>
+            <p class="stock-help">
+                Select a month to export all orders created during that month.
+                The Excel file includes order details, customer contact and delivery information,
+                product items, totals, payment method, payment status and order status.
+            </p>
+
+            <form action="{{ url_for('admin_export_monthly_orders') }}" method="GET"
+                  class="filters" style="align-items:flex-end;">
+                <label style="display:flex;flex-direction:column;gap:7px;font-size:12px;font-weight:700;">
+                    Select Month
+                    <input type="month" name="month" id="monthlyReportMonth"
+                           class="filter-control" required>
+                </label>
+                <button type="submit" class="btn btn-primary">
+                    ↓ Download Excel Report
+                </button>
+            </form>
+
+            <div class="payment-note">
+                You can download the same month again anytime. The report is generated from the
+                latest orders saved in your ClothyFit database; no monthly file needs to be stored manually.
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3 style="font-family:Outfit;margin-bottom:8px;">Report includes</h3>
+            <div class="summary">
+                <div class="summary-card"><div class="summary-top"><h3>Order Details</h3><div class="summary-icon">▣</div></div><small>Order ID, date and items</small></div>
+                <div class="summary-card"><div class="summary-top"><h3>Customer Details</h3><div class="summary-icon">♙</div></div><small>Name, mobile and delivery address</small></div>
+                <div class="summary-card"><div class="summary-top"><h3>Sales Details</h3><div class="summary-icon">₹</div></div><small>Subtotal, shipping and total</small></div>
+                <div class="summary-card"><div class="summary-top"><h3>Payment & Status</h3><div class="summary-icon">✓</div></div><small>Payment method and order progress</small></div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ORDERS MANAGEMENT -->
+    <section class="admin-section" id="orders">
+
+        <div class="section-heading">
+            <div>
+                <h2><span class="section-number">05</span>Orders Management</h2>
+                <p>View customer orders and update their delivery progress.</p>
+            </div>
+        </div>
+
+        <div class="summary">
+            <div class="summary-card">
+                <div class="summary-top">
+                    <h3>Total Orders</h3>
+                    <div class="summary-icon">▣</div>
+                </div>
+                <p>{{ total_orders|default(0) }}</p>
+                <small>All received orders</small>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-top">
+                    <h3>Pending Orders</h3>
+                    <div class="summary-icon">◷</div>
+                </div>
+                <p>{{ pending_orders|default(0) }}</p>
+                <small>Awaiting completion</small>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-top">
+                    <h3>Completed Orders</h3>
+                    <div class="summary-icon">✓</div>
+                </div>
+                <p>{{ completed_orders|default(0) }}</p>
+                <small>Delivered orders</small>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="filters">
+                <input type="search" id="orderSearch" class="filter-control filter-search" placeholder="Search order ID or customer...">
+
+                <select id="orderStatusFilter" class="filter-control">
+                    <option value="">All Order Status</option>
+                    {% for status in order_statuses|default(['Confirmed','Processing','Shipped','Out for Delivery','Delivered','Cancelled']) %}
+                        <option value="{{ status|lower }}">{{ status }}</option>
+                    {% endfor %}
+                </select>
+
+                <span class="filter-count" id="orderFilterCount"></span>
+            </div>
+
+            <p class="payment-note">
+                Important: Order status and payment status are separate. Updating an order's delivery status will not change its payment status.
+            </p>
+        </div>
+
+        <div class="table-wrapper">
+
+            {% if orders|default([],true) %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer Details</th>
+                            <th>Products</th>
+                            <th>Total</th>
+                            <th>Payment Status</th>
+                            <th>Order Status</th>
+                            <th>Update Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="orderTableBody">
+
+                        {% for order in orders %}
+
+                            {% set current_order_status = order.order_status|default(order.status|default('Confirmed',true),true) %}
+                            {% set current_payment_status = order.payment_status|default('Not specified',true) %}
+                            {% set current_order_id = order.order_id|default(order.id|default('N/A',true),true) %}
+
+                            <tr class="order-row"
+                                data-order="{{ current_order_id|string|lower }}"
+                                data-customer="{{ order.customer_name|default(order.name|default('',true),true)|lower }}"
+                                data-status="{{ current_order_status|lower }}">
+
+                                <td>
+                                    <strong>#{{ current_order_id }}</strong>
+                                </td>
+
+                                <td class="order-customer order-customer-details">
+                                    {% set delivery = order.delivery_address|default({}, true) %}
+                                    <strong>{{ order.customer_name|default(order.name|default('Customer',true),true) }}</strong>
+                                    <small>Mobile: {{ delivery.mobile|default(order.mobile|default(order.phone|default('Not available',true),true),true) }}</small>
+                                    {% set customer_email = order.customer_email|default(order.email|default('',true),true) %}
+                                    {% if customer_email %}<small>Email: {{ customer_email }}</small>{% endif %}
+                                    <small class="order-address">
+                                        {{ delivery.address|default('',true) }}{% if delivery.city %}, {{ delivery.city }}{% endif %}{% if delivery.state %}, {{ delivery.state }}{% endif %}{% if delivery.pincode %} - {{ delivery.pincode }}{% endif %}
+                                        {% if not delivery.address and not delivery.city and not delivery.state and not delivery.pincode %}Address not available for this order{% endif %}
+                                    </small>
+                                </td>
+
+                                <td>
+                                    <div class="order-items order-product-list">
+                                        {% if order['items'] %}
+                                            {% for item in order['items'] %}
+                                                <div class="order-product-item">
+                                                    {% set product_image = item.image|default(item.images[0] if item.images else '', true) %}
+                                                    {% set image_fallback = namespace(value='') %}
+                                                    {% for catalog_product in products %}
+                                                        {% if catalog_product.id|string == item.product_id|string %}
+                                                            {% set image_fallback.value = catalog_product.image|default(catalog_product.images[0] if catalog_product.images else '', true) %}
+                                                        {% endif %}
+                                                    {% endfor %}
+                                                    {% if not product_image %}{% set product_image = image_fallback.value %}{% endif %}
+                                                    {% if product_image %}
+                                                        {% set order_image = product_image|string %}
+                                                        {% set fallback_src = image_fallback.value|string %}
+                                                        <img class="order-product-thumb" src="{% if order_image.startswith('http://') or order_image.startswith('https://') %}{{ order_image }}{% elif order_image.startswith('/static/') %}{{ order_image }}{% elif order_image.startswith('static/') %}/{{ order_image }}{% elif order_image.startswith('/uploads/') %}/static{{ order_image }}{% elif order_image.startswith('uploads/') %}/static/{{ order_image }}{% else %}{{ url_for('static', filename='uploads/' + order_image) }}{% endif %}" data-fallback="{% if fallback_src.startswith('http://') or fallback_src.startswith('https://') %}{{ fallback_src }}{% elif fallback_src.startswith('/static/') %}{{ fallback_src }}{% elif fallback_src.startswith('static/') %}/{{ fallback_src }}{% elif fallback_src.startswith('/uploads/') %}/static{{ fallback_src }}{% elif fallback_src.startswith('uploads/') %}/static/{{ fallback_src }}{% elif fallback_src %}{{ url_for('static', filename='uploads/' + fallback_src) }}{% endif %}" alt="{{ item.name|default('Product',true) }}" loading="lazy" onerror="if(this.dataset.fallback && this.src!==this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.onerror=null;this.src='{{ url_for('static', filename='images/product-placeholder.svg') }}';}">
+                                                    {% else %}
+                                                        <img class="order-product-thumb" src="{{ url_for('static', filename='images/product-placeholder.svg') }}" alt="Product image unavailable">
+                                                    {% endif %}
+                                                    <div class="order-product-info">
+                                                        <strong>{{ item.name|default(item.product_name|default('Product',true),true) }}</strong>
+                                                        <small>{% if item.color %}{{ item.color }}{% endif %}{% if item.size %}{% if item.color %} · {% endif %}Size {{ item.size }}{% endif %}</small>
+                                                        <small>Qty: {{ item.quantity|default(1) }} · ₹{{ item.price|default(item.line_total|default(0,true),true) }}</small>
+                                                    </div>
+                                                </div>
+                                            {% endfor %}
+                                        {% else %}
+                                            Order details unavailable
+                                        {% endif %}
+                                    </div>
+                                    <small class="order-payment-method">Payment: {{ order.payment_method|default('Not specified',true) }}{% if order.cod_fee|default(0)|float > 0 %} · COD fee ₹{{ order.cod_fee }}{% endif %}</small>
+                                </td>
+
+                                <td class="order-total">
+                                    ₹{{ order.total|default(order.total_amount|default(order.amount|default(0,true),true),true) }}
+                                </td>
+
+                                <td>
+                                    <span class="payment-label">
+                                        {{ current_payment_status }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="order-status-badge">
+                                        {{ current_order_status }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <form class="order-status-form"
+                                          action="{{ url_for('admin_update_order_status') }}"
+                                          method="POST">
+
+                                        <input type="hidden" name="order_id" value="{{ current_order_id }}">
+
+                                        <select name="order_status" required>
+                                            {% for status in order_statuses|default(['Confirmed','Processing','Packed','Shipped','Out for Delivery','Delivered','Cancelled']) %}
+                                                <option value="{{ status }}"
+                                                    {% if current_order_status|lower == status|lower %}selected{% endif %}>
+                                                    {{ status }}
+                                                </option>
+                                            {% endfor %}
+                                        </select>
+                                        <input name="courier_name" type="text" maxlength="100"
+                                               placeholder="Courier company"
+                                               value="{{ order.courier_name|default('') }}">
+                                        <input name="tracking_id" type="text" maxlength="100"
+                                               placeholder="Tracking / AWB ID"
+                                               value="{{ order.tracking_id|default('') }}">
+                                        <input name="tracking_url" type="url" maxlength="500"
+                                               placeholder="https:// tracking link"
+                                               value="{{ order.tracking_url|default('') }}">
+                                        <button type="submit" class="btn btn-primary btn-small">Save</button>
+                                    </form>
+                                </td>
+
+                                <td class="order-date">
+                                    {{ order.created_at|default(order.date|default('-',true),true) }}
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+
+                <div class="empty" id="noOrderResults" style="display:none">
+                    <h3>No matching orders</h3>
+                    <p>Try changing your search or filters.</p>
+                </div>
+
+            {% else %}
+                <div class="empty">
+                    <h3>No Orders Yet</h3>
+                    <p>Customer orders will appear here when your checkout system starts saving orders.</p>
+                </div>
+            {% endif %}
+
+        </div>
+
+    </section>
+
+
+    <p class="footer">© ClothyFit Admin Panel · Manage your store with ease.</p>
+
+</main>
+
+
+<script>
+// SIDEBAR: SHOW ONLY THE CLICKED SECTION
+
+const navLinks = document.querySelectorAll(".nav-link");
+const adminSections = document.querySelectorAll(".admin-section");
+
+const pageDetails = {
+    dashboard: ["Dashboard", "Welcome back! Here's your store overview."],
+    banners: ["Home Banners", "Manage your homepage and brand banners."],
+    "best-sellers": ["Best Sellers", "Choose products featured on your homepage."],
+    reviews: ["Customer Reviews", "Manage customer testimonials."],
+    videos: ["Product Videos", "Upload and manage product videos."],
+    categories: ["Category Management", "Add, edit, delete and update categories."],
+    products: ["Product Management", "Search, filter and manage your products."],
+    stock: ["Stock Management", "Manage stock by colour and size."],
+    orders: ["Orders Management", "View orders and update delivery progress."],
+    "monthly-report": ["Monthly Sales Report", "Download an Excel report for any month."]
+};
+
+function showSection(sectionId) {
+    adminSections.forEach(section => {
+        section.classList.toggle("active-section", section.id === sectionId);
+    });
+
+    navLinks.forEach(link => {
+        link.classList.toggle("active", link.dataset.target === sectionId);
+    });
+
+    const details = pageDetails[sectionId] || pageDetails.dashboard;
+    document.getElementById("page-title").textContent = details[0];
+    document.getElementById("page-description").textContent = details[1];
+
+    window.scrollTo({top: 0, behavior: "smooth"});
+
+    try {
+        history.replaceState(null, "", "#" + sectionId);
+    } catch (error) {}
+}
+
+navLinks.forEach(link => {
+    link.addEventListener("click", () => showSection(link.dataset.target));
+});
+
+// Add the currently open menu to every admin form. The backend uses this value
+// after saving so the admin returns to the same section, not the dashboard.
+document.querySelectorAll("form").forEach(form => {
+    form.addEventListener("submit", () => {
+        const activeSection = document.querySelector(".admin-section.active-section")?.id ||
+            window.location.hash.replace("#", "") || "dashboard";
+        let returnField = form.querySelector('input[name="return_to"]');
+        if (!returnField) {
+            returnField = document.createElement("input");
+            returnField.type = "hidden";
+            returnField.name = "return_to";
+            form.appendChild(returnField);
+        }
+        returnField.value = activeSection;
+    });
+});
+
+// Default monthly report selector to the current month.
+const monthlyReportMonth = document.getElementById("monthlyReportMonth");
+if (monthlyReportMonth) {
+    const now = new Date();
+    const currentMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+    monthlyReportMonth.value = currentMonth;
+}
+
+// Restore selected section when refreshing the page.
+const initialSection = new URLSearchParams(window.location.search).get("section") || window.location.hash.replace("#", "") || {{ initial_admin_section|tojson }};
+if (pageDetails[initialSection]) {
+    showSection(initialSection);
+}
+
+
+// CATEGORY IMAGE PREVIEW
+
+function previewCategoryImage(input, previewId) {
+    const preview = document.getElementById(previewId);
+
+    if (!input.files || !input.files[0] || !preview) return;
+
+    const file = input.files[0];
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
+    if (!allowedTypes.includes(file.type)) {
+        alert("Please select a JPG, JPEG, PNG or WEBP image.");
+        input.value = "";
+        return;
+    }
+
+    preview.src = URL.createObjectURL(file);
+}
+
+
+// PRODUCT FILTERS
+
+function filterProducts() {
+    const search = document.getElementById("productSearch")?.value.toLowerCase().trim() || "";
+    const category = document.getElementById("productCategoryFilter")?.value.toLowerCase() || "";
+    const stock = document.getElementById("productStockFilter")?.value || "";
+
+    const rows = document.querySelectorAll(".product-row");
+    let visible = 0;
+
+    rows.forEach(row => {
+        const matches =
+            row.dataset.name.includes(search) &&
+            (!category || row.dataset.category === category) &&
+            (!stock || row.dataset.stock === stock);
+
+        row.classList.toggle("hidden-row", !matches);
+        if (matches) visible++;
+    });
+
+    const count = document.getElementById("productFilterCount");
+    if (count) count.textContent = visible + " product(s) found";
+
+    const empty = document.getElementById("noProductResults");
+    if (empty) empty.style.display = visible === 0 ? "block" : "none";
+}
+
+["productSearch", "productCategoryFilter", "productStockFilter"].forEach(id => {
+    const element = document.getElementById(id);
+    if (element) element.addEventListener("input", filterProducts);
+});
+
+
+// VARIANT STOCK SEARCH
+
+function filterVariantStock() {
+    const search = document.getElementById("variantStockSearch")?.value.toLowerCase().trim() || "";
+    const category = document.getElementById("variantStockCategoryFilter")?.value.toLowerCase() || "";
+    const products = document.querySelectorAll(".variant-stock-product");
+    let visible = 0;
+
+    products.forEach(product => {
+        const matchesSearch = (product.dataset.name || "").includes(search);
+        const matchesCategory = !category || (product.dataset.category || "") === category;
+        const matches = matchesSearch && matchesCategory;
+        product.style.display = matches ? "" : "none";
+        if (matches) visible++;
+    });
+
+    const count = document.getElementById("variantStockCount");
+    if (count) count.textContent = visible + " product(s) found";
+
+    const empty = document.getElementById("noVariantStockResults");
+    if (empty) empty.style.display = visible === 0 ? "block" : "none";
+}
+
+document.getElementById("variantStockSearch")?.addEventListener("input", filterVariantStock);
+document.getElementById("variantStockCategoryFilter")?.addEventListener("change", filterVariantStock);
+
+
+// ORDER FILTERS
+
+function filterOrders() {
+    const search = document.getElementById("orderSearch")?.value.toLowerCase().trim() || "";
+    const status = document.getElementById("orderStatusFilter")?.value.toLowerCase() || "";
+
+    const rows = document.querySelectorAll(".order-row");
+    let visible = 0;
+
+    rows.forEach(row => {
+        const matchesSearch =
+            row.dataset.order.includes(search) ||
+            row.dataset.customer.includes(search);
+
+        const matchesStatus = !status || row.dataset.status === status;
+        const matches = matchesSearch && matchesStatus;
+
+        row.classList.toggle("hidden-row", !matches);
+        if (matches) visible++;
+    });
+
+    const count = document.getElementById("orderFilterCount");
+    if (count) count.textContent = visible + " order(s) found";
+
+    const empty = document.getElementById("noOrderResults");
+    if (empty) empty.style.display = visible === 0 ? "block" : "none";
+}
+
+["orderSearch", "orderStatusFilter"].forEach(id => {
+    const element = document.getElementById(id);
+    if (element) element.addEventListener("input", filterOrders);
+});
+
+
+// INITIAL COUNTS
+
+filterProducts();
+filterVariantStock();
+filterOrders();
+
+</script>
+
+</body>
+</html>
+```

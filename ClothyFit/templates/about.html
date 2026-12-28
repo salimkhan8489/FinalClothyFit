@@ -1,0 +1,677 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4B3328">
+    <meta name="description" content="Discover the story, vision and values behind GENFIT.">
+
+    <title>Our Story | ClothyFit</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar-final.css') }}">
+
+    <style>
+        :root {
+            --about-cream: #F8F4EC;
+            --about-beige: #E8DCC8;
+            --about-sand: #B99B7B;
+            --about-brown: #4B3328;
+            --about-text: #725A49;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--about-cream);
+            color: var(--about-brown);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .about-page {
+            overflow: hidden;
+        }
+
+        .about-shell {
+            width: min(1200px, 88%);
+            margin: auto;
+        }
+
+        /* HERO */
+
+        .about-hero {
+            min-height: 570px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: var(--about-beige);
+            padding: 85px 0;
+        }
+
+        .about-hero::after {
+            content: "ClothyFit";
+            position: absolute;
+            right: -25px;
+            bottom: -65px;
+            font: 700 clamp(100px, 19vw, 250px)/1 'Playfair Display', serif;
+            color: rgba(75, 51, 40, .045);
+            pointer-events: none;
+        }
+
+        .about-hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 820px;
+        }
+
+        .about-eyebrow {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: #80634D;
+            margin: 0 0 22px;
+        }
+
+        .about-hero h1 {
+            font: 500 clamp(48px, 8vw, 96px)/1.02 'Playfair Display', serif;
+            letter-spacing: -2px;
+            margin: 0 0 28px;
+        }
+
+        .about-hero h1 em {
+            color: #94765C;
+            font-weight: 500;
+        }
+
+        .about-hero-description {
+            max-width: 650px;
+            font-size: 16px;
+            line-height: 1.9;
+            color: var(--about-text);
+            margin: 0;
+        }
+
+        .about-hero-bottom {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 36px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .about-hero-bottom span:first-child {
+            width: 45px;
+            height: 1px;
+            background: var(--about-brown);
+        }
+
+        /* BRAND INTRO */
+
+        .about-intro {
+            padding: 105px 0;
+            display: grid;
+            grid-template-columns: .8fr 1.2fr;
+            gap: 75px;
+            align-items: start;
+        }
+
+        .about-intro-label {
+            font-size: 11px;
+            letter-spacing: 2.5px;
+            font-weight: 700;
+            color: #94765C;
+        }
+
+        .about-intro h2 {
+            font: 500 clamp(35px, 5vw, 57px)/1.15 'Playfair Display', serif;
+            margin: 15px 0;
+        }
+
+        .about-intro-copy p {
+            color: var(--about-text);
+            line-height: 2;
+            font-size: 15px;
+            margin: 0 0 20px;
+        }
+
+        /* VISION AND MISSION */
+
+        .about-purpose {
+            background: #EFE5D6;
+            padding: 95px 0;
+        }
+
+        .about-section-heading {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .about-section-heading .about-eyebrow {
+            margin-bottom: 14px;
+        }
+
+        .about-section-heading h2 {
+            font: 500 clamp(36px, 5vw, 58px)/1.1 'Playfair Display', serif;
+            margin: 0;
+        }
+
+        .about-section-heading h2 em {
+            color: #94765C;
+        }
+
+        .about-purpose-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .about-purpose-card {
+            background: var(--about-cream);
+            padding: 44px;
+            min-height: 285px;
+            border: 1px solid rgba(75, 51, 40, .09);
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+
+        .about-purpose-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(75, 51, 40, .09);
+        }
+
+        .about-card-number {
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: #A48768;
+            font-weight: 700;
+        }
+
+        .about-purpose-card h3 {
+            font: 500 34px 'Playfair Display', serif;
+            margin: 30px 0 17px;
+        }
+
+        .about-purpose-card p {
+            color: var(--about-text);
+            font-size: 14px;
+            line-height: 1.9;
+            margin: 0;
+        }
+
+        /* BRAND VALUES */
+
+        .about-values {
+            padding: 100px 0;
+        }
+
+        .about-values-heading {
+            max-width: 620px;
+            margin-bottom: 48px;
+        }
+
+        .about-values-heading h2 {
+            font: 500 clamp(38px, 5vw, 58px)/1.12 'Playfair Display', serif;
+            margin: 15px 0;
+        }
+
+        .about-values-heading p {
+            color: var(--about-text);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .about-values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-top: 1px solid #D9C8B5;
+            border-bottom: 1px solid #D9C8B5;
+        }
+
+        .about-value {
+            padding: 32px 25px;
+            border-right: 1px solid #D9C8B5;
+        }
+
+        .about-value:last-child {
+            border-right: 0;
+        }
+
+        .about-value span {
+            font: 500 30px 'Playfair Display', serif;
+            color: #A48768;
+        }
+
+        .about-value h3 {
+            font-size: 15px;
+            margin: 20px 0 10px;
+        }
+
+        .about-value p {
+            color: var(--about-text);
+            font-size: 13px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        /* BRAND STATEMENT */
+
+        .about-statement {
+            padding: 100px 20px;
+            text-align: center;
+            background: var(--about-brown);
+            color: var(--about-cream);
+        }
+
+        .about-statement .about-eyebrow {
+            color: #D8C3AD;
+        }
+
+        .about-statement h2 {
+            font: 500 clamp(39px, 7vw, 76px)/1.12 'Playfair Display', serif;
+            margin: 18px 0;
+        }
+
+        .about-statement h2 em {
+            color: var(--about-sand);
+        }
+
+        .about-statement p {
+            color: #E8DCC8;
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 570px;
+            margin: 0 auto 30px;
+        }
+
+        .about-connect-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            padding: 15px 25px;
+            background: var(--about-cream);
+            color: var(--about-brown);
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            transition: background .25s ease, color .25s ease;
+        }
+
+        .about-connect-link:hover {
+            background: var(--about-sand);
+            color: #fff;
+        }
+
+        /* FOOTER */
+
+        .gf-footer {
+            background: #F0E8DC;
+            color: var(--about-brown);
+        }
+
+        .about-footer-main {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1fr 1.2fr;
+            gap: 35px;
+            padding-top: 55px;
+            padding-bottom: 50px;
+        }
+
+        .about-footer-logo {
+            font: 500 36px 'Playfair Display', serif;
+            color: var(--about-brown);
+            text-decoration: none;
+        }
+
+        .about-footer-logo span {
+            color: var(--about-sand);
+        }
+
+        .about-footer-brand p,
+        .about-footer-note p {
+            color: var(--about-text);
+            line-height: 1.8;
+            font-size: 13px;
+        }
+
+        .about-footer-column h3 {
+            font-size: 13px;
+            margin: 5px 0 20px;
+        }
+
+        .about-footer-column a {
+            display: block;
+            width: fit-content;
+            color: var(--about-text);
+            font-size: 12px;
+            text-decoration: none;
+            margin: 12px 0;
+            transition: color .2s ease;
+        }
+
+        .about-footer-column a:hover {
+            color: #A07854;
+        }
+
+        .about-footer-note span {
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+        }
+
+        .about-footer-bottom {
+            border-top: 1px solid #D9C8B5;
+            padding-top: 20px;
+            padding-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            color: #806B5B;
+            font-size: 10px;
+            letter-spacing: .6px;
+        }
+
+        @media(max-width: 800px) {
+            .about-intro {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 75px 0;
+            }
+
+            .about-purpose-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-value {
+                border-right: 0;
+                border-bottom: 1px solid #D9C8B5;
+            }
+
+            .about-value:last-child {
+                border-bottom: 0;
+            }
+
+            .about-footer-main {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 520px) {
+            .about-hero {
+                min-height: 480px;
+                padding: 65px 0;
+            }
+
+            .about-hero h1 {
+                letter-spacing: -1px;
+            }
+
+            .about-purpose,
+            .about-values {
+                padding: 70px 0;
+            }
+
+            .about-purpose-card {
+                padding: 30px;
+            }
+
+            .about-footer-main {
+                grid-template-columns: 1fr 1fr;
+                gap: 25px 15px;
+            }
+
+            .about-footer-bottom {
+                flex-direction: column;
+                line-height: 1.7;
+            }
+        }
+    
+    /* Tumhara existing CSS code */
+
+    /* FIX: ABOUT PAGE FULL SCROLL */
+    html {
+        height: auto !important;
+        min-height: 100% !important;
+        overflow-y: auto !important;
+        scroll-behavior: smooth;
+    }
+
+    body.about-page {
+        height: auto !important;
+        min-height: 100vh !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+    }
+
+    .about-page main {
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+    }
+    </style>
+</head>
+
+<body class="about-page">
+
+    {% include 'includes/navbar.html' %}
+
+    <main>
+
+        <!-- HERO -->
+        <section class="about-hero">
+            <div class="about-shell about-hero-content">
+                <p class="about-eyebrow">THE STORY BEHIND THE STYLE</p>
+
+                <h1>
+                    GET TO KNOW<br>
+                    <em>GENFIT.</em>
+                </h1>
+
+                <p class="about-hero-description">
+                    More than clothing. A way to express who you are.
+                    ClothyFit brings modern streetwear, everyday comfort
+                    and individuality together.
+                </p>
+
+                <div class="about-hero-bottom">
+                    <span></span>
+                    <span>ClothyFit — STYLE THAT DEFINES YOU</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- OUR STORY -->
+        <section class="about-shell about-intro">
+            <div>
+                <p class="about-intro-label">01 / OUR STORY</p>
+                <h2>Style is personal.<br>Make it yours.</h2>
+            </div>
+
+            <div class="about-intro-copy">
+                <p>
+                    ClothyFit is a modern clothing brand inspired by streetwear,
+                    comfort and individuality. We believe fashion is more
+                    than what you wear — it is how you express yourself.
+                </p>
+
+                <p>
+                    Our goal is to bring modern design, everyday comfort
+                    and effortless style together. We believe everyone
+                    deserves to feel confident in what they wear.
+                </p>
+
+                <p>
+                    From everyday essentials to relaxed streetwear,
+                    ClothyFit is about finding your own style and wearing
+                    it with confidence.
+                </p>
+            </div>
+        </section>
+
+        <!-- VISION AND MISSION -->
+        <section class="about-purpose">
+            <div class="about-shell">
+                <div class="about-section-heading">
+                    <p class="about-eyebrow">WHAT DRIVES US</p>
+                    <h2>Our vision & <em>mission.</em></h2>
+                </div>
+
+                <div class="about-purpose-grid">
+
+                    <article class="about-purpose-card">
+                        <span class="about-card-number">01 / OUR VISION</span>
+                        <h3>Think beyond trends.</h3>
+                        <p>
+                            To become a recognised fashion destination
+                            for the new generation by creating clothing
+                            that inspires confidence, individuality
+                            and self-expression.
+                        </p>
+                    </article>
+
+                    <article class="about-purpose-card">
+                        <span class="about-card-number">02 / OUR MISSION</span>
+                        <h3>Make style everyday.</h3>
+                        <p>
+                            To make modern, comfortable and stylish
+                            clothing accessible to everyone. We bring
+                            together quality, creativity and everyday
+                            comfort through thoughtfully designed fashion.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- BRAND VALUES -->
+        <section class="about-shell about-values">
+
+            <div class="about-values-heading">
+                <p class="about-eyebrow">THE ClothyFit WAY</p>
+                <h2>What we <em>believe in.</em></h2>
+                <p>
+                    The ideas behind ClothyFit are simple:
+                    stay original, feel comfortable and express yourself.
+                </p>
+            </div>
+
+            <div class="about-values-grid">
+
+                <article class="about-value">
+                    <span>01</span>
+                    <h3>Individuality</h3>
+                    <p>
+                        Your style is yours. Wear what reflects
+                        your personality.
+                    </p>
+                </article>
+
+                <article class="about-value">
+                    <span>02</span>
+                    <h3>Everyday Comfort</h3>
+                    <p>
+                        Feel good in what you wear, wherever
+                        your day takes you.
+                    </p>
+                </article>
+
+                <article class="about-value">
+                    <span>03</span>
+                    <h3>Modern Style</h3>
+                    <p>
+                        Explore contemporary looks made for
+                        everyday self-expression.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- BRAND STATEMENT -->
+        <section class="about-statement">
+            <p class="about-eyebrow">YOUR STYLE. YOUR IDENTITY.</p>
+
+            <h2>
+                WEAR YOUR<br>
+                <em>GENERATION.</em>
+            </h2>
+
+            <p>
+                Discover your style, explore the collections
+                and become part of the ClothyFit journey.
+            </p>
+
+            <a class="about-connect-link" href="{{ url_for('home') }}#connect-genfit">
+                CONNECT WITH ClothyFit <span>↗</span>
+            </a>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="gf-footer">
+
+        <div class="about-shell about-footer-main">
+
+            <div class="about-footer-brand">
+                <a href="{{ url_for('home') }}" class="about-footer-logo">
+                    ClothyFit<span>.</span>
+                </a>
+                <p>
+                    Everyday comfort.<br>
+                    Personal style.
+                </p>
+            </div>
+
+            <div class="about-footer-column">
+                <h3>Explore</h3>
+                <a href="{{ url_for('category') }}">Shop all</a>
+
+                {% for category_name in categories|default([]) %}
+                    <a href="{{ url_for('category', type=category_name) }}">
+                        {{ category_name }}
+                    </a>
+                {% endfor %}
+            </div>
+
+            <div class="about-footer-column">
+                <h3>ClothyFit</h3>
+                <a href="{{ url_for('about') }}">Our story</a>
+                <a href="{{ url_for('contact') }}">Contact</a>
+                <a href="{{ url_for('terms_and_conditions') }}">Terms & Conditions</a>
+                <a href="mailto:itsclothyfit@gmail.com">Help: itsclothyfit@gmail.com</a>
+                <a href="{{ url_for('cart') }}">Shopping bag</a>
+            </div>
+
+            <div class="about-footer-note">
+                <p>Wear what feels like you.</p>
+                <span>THANK YOU FOR BEING HERE.</span>
+            </div>
+
+        </div>
+
+        <div class="about-shell about-footer-bottom">
+            <span>© 2026 GENFIT. All rights reserved.</span>
+            <span>MADE FOR EVERYDAY MOVEMENT.</span>
+        </div>
+
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/admin-shortcut.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,10 @@
+CLOTHYFIT BUSINESS RETURN DASHBOARD UPDATE
+
+- Business Return now uses a left-side menu.
+- Each menu item opens its own section/page view.
+- Return, coupon, support, backup and RTO updates return to the same section.
+- Low Stock includes a category filter and product thumbnail.
+- Product details show a 7-day Return & Exchange notice near the price.
+- Contact page email updated to itsclothyfit@gmail.com (About page already had it).
+
+Run locally and test each section before deploying. Keep your real .env file private; do not upload it to GitHub.

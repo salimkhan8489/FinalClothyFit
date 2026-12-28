@@ -1,0 +1,8 @@
+ClothyFit admin updates
+
+1. Best Sellers admin table now displays each product's uploaded primary image (product.image, falling back to first product.images item).
+2. Best Seller and New Arrival can be toggled independently. Both can be enabled for one product; turning one off does not change the other.
+3. Stock Management now includes an All Categories/category dropdown alongside product search. Search and category filters are applied together.
+4. Existing stock update forms and product data are preserved.
+
+Security note: .env is intentionally not included in this ZIP. Copy your own existing .env into the extracted project folder. Do not upload/share it publicly.
